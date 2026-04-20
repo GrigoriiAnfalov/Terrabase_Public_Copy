@@ -9,9 +9,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="900.0" style="-fx-background-color: 795548;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="900.0" style="-fx-background-color: 795548;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.ItemActionScreenController">
    <children>
-      <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;" textAlignment="CENTER">
+      <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;" textAlignment="CENTER" onAction="#goBack">
          <VBox.margin>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </VBox.margin>
@@ -26,7 +26,7 @@
             </ImageView>
          </graphic>
       </Button>
-      <Label fx:id="removeItemText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" text="ITEM ACTION" textAlignment="CENTER">
+      <Label fx:id="removeItemText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" text="ITEM ACTION" textAlignment="CENTER" >
          <font>
             <Font name="System Bold" size="70.0" />
          </font>
@@ -51,7 +51,7 @@
             <Insets bottom="20.0" top="20.0" />
          </VBox.margin>
       </HBox>
-      <Button fx:id="editItemButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-background-color: 9c9e9b;" text="Edit Item" textAlignment="CENTER">
+      <Button fx:id="editItemButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-background-color: 9c9e9b;" text="Edit Item" textAlignment="CENTER" onAction="#gotoEditItem">
          <VBox.margin>
             <Insets bottom="20.0" left="85.0" right="85.0" top="20.0" />
          </VBox.margin>
@@ -59,7 +59,7 @@
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="removeItemButton" layoutX="95.0" layoutY="616.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-background-color: 9c9e9b;" text="Remove Item" textAlignment="CENTER">
+      <Button fx:id="removeItemButton" layoutX="95.0" layoutY="616.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-background-color: 9c9e9b;" text="Remove Item" textAlignment="CENTER" onAction="#gotoRemoveItem">
          <font>
             <Font size="20.0" />
          </font>

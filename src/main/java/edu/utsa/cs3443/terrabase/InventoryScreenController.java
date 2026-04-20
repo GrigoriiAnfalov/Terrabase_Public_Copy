@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
@@ -37,10 +38,30 @@ public class InventoryScreenController implements Initializable {
         String selected = inventoryList.getSelectionModel().getSelectedItem();
         if (selected != null) {
             handleSelection(selected);
+            switchToItemAction(selected);
         }
     }
 
     private void handleSelection(String item) {
         System.out.println("Selected: " + item);
+    }
+
+    private void switchToItemAction(String selectedCharacter) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreen.fxml"));
+            Parent root = loader.load();
+
+            // Pass data to next controller
+            ItemActionScreenController controller = loader.getController();
+
+            // Get stage from ListView (no event needed)
+            Stage stage = (Stage) inventoryList.getScene().getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
