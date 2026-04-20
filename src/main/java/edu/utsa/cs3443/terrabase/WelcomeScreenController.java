@@ -60,7 +60,7 @@ public class WelcomeScreenController implements Initializable {
         userController = UserController.getInstance();
         welcomeText.setText("Welcome, " + userController.getCurrentUser().getUsername());
 
-        
+
         String[] characters = {"Character 1", "Character 2", "Character 3", "Character 4"};
         characterList.setItems(FXCollections.observableArrayList(characters));
     }
