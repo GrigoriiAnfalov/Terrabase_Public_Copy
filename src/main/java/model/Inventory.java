@@ -25,5 +25,5 @@ public class Inventory {
         return items.getOrDefault(item, 0);
     }
 
-    
+
 }

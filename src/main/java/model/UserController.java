@@ -3,7 +3,6 @@ package model;
 import java.util.ArrayList;
 
 public class UserController {
-    private ArrayList<Character> characters;
     private ArrayList<User> users;
     private User currentUser;
 
@@ -11,8 +10,6 @@ public class UserController {
 
     private UserController() {
         users = new ArrayList<>();
-        characters = new ArrayList<>();
-
     }
 
     public static UserController getInstance() {
