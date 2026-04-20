@@ -13,15 +13,17 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 import model.UserController;
+import model.Character;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class WelcomeScreenController implements Initializable {
 
     @FXML
-    private ListView<String> characterList;
+    private ListView<Character> characterList;
 
     @FXML
     private Label welcomeText;
@@ -35,7 +37,7 @@ public class WelcomeScreenController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
-    private void switchToCharacterScene(String selectedCharacter) {
+    private void switchToCharacterScene(Character selectedCharacter) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("CharacterScreen.fxml"));
             Parent root = loader.load();
@@ -59,22 +61,30 @@ public class WelcomeScreenController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         userController = UserController.getInstance();
         welcomeText.setText("Welcome, " + userController.getCurrentUser().getUsername());
-
-
-        String[] characters = {"Character 1", "Character 2", "Character 3", "Character 4"};
-        characterList.setItems(FXCollections.observableArrayList(characters));
+        
+        characterList.setItems(FXCollections.observableArrayList(userController.getCurrentUser().getCharacters()));
+        characterList.setCellFactory(lv -> new javafx.scene.control.ListCell<model.Character>() {
+            protected void updateItem(Character p, boolean empty) {
+                super.updateItem(p, empty);
+                if (empty || p == null) {
+                    setText(null);
+                } else {
+                    setText(p.toString());
+                }
+            }
+        });
     }
 
     @FXML
     private void onListClick() {
-        String selected = characterList.getSelectionModel().getSelectedItem();
+        Character selected = characterList.getSelectionModel().getSelectedItem();
         if (selected != null) {
             handleSelection(selected);
             switchToCharacterScene(selected);
         }
     }
 
-    private void handleSelection(String item) {
+    private void handleSelection(Character item) {
         System.out.println("Selected: " + item);
 
     }

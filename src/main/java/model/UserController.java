@@ -24,6 +24,16 @@ public class UserController {
         users.clear();
         users.add(new User("admin", "admin"));
         users.add(new User("User1", "1234"));
+
+        User idk = users.get(1);
+        idk.addCharacter(new Character(0, idk.getUsername(), "char1", 0, 0, 0, 0, 0));
+        idk.addCharacter(new Character(0, idk.getUsername(), "char2", 0, 0, 0, 0, 0));
+        idk.addCharacter(new Character(0, idk.getUsername(), "char3", 0, 0, 0, 0, 0));
+
+        idk = users.get(0);
+        idk.addCharacter(new Character(0, idk.getUsername(), "admin1", 0, 0, 0, 0, 0));
+        idk.addCharacter(new Character(0, idk.getUsername(), "admin2", 0, 0, 0, 0, 0));
+        idk.addCharacter(new Character(0, idk.getUsername(), "admin3", 0, 0, 0, 0, 0));
     }
 
     public ArrayList<User> getUsersList() {
