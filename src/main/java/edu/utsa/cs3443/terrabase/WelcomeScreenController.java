@@ -9,8 +9,10 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
+import model.UserController;
 
 import java.io.IOException;
 import java.net.URL;
@@ -22,9 +24,10 @@ public class WelcomeScreenController implements Initializable {
     private ListView<String> characterList;
 
     @FXML
-    private void handleLogOut(ActionEvent event) throws IOException {
+    private Label welcomeText;
 
-    }
+    private UserController userController;
+
     @FXML
     private void logout(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("LoginScreen.fxml"));
@@ -54,6 +57,10 @@ public class WelcomeScreenController implements Initializable {
     // initializes and populates the listView.
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        userController = UserController.getInstance();
+        welcomeText.setText("Welcome, " + userController.getCurrentUser().getUsername());
+
+        
         String[] characters = {"Character 1", "Character 2", "Character 3", "Character 4"};
         characterList.setItems(FXCollections.observableArrayList(characters));
     }

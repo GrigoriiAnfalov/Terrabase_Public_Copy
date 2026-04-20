@@ -31,9 +31,12 @@ public class LoginScreenController {
     @FXML
     Text wrongLogin;
 
-    private UserController userController = UserController.getInstance();
+    private UserController userController;
 
-    //userController = UserController.getInstance();
+    @FXML
+    private void initialize(){
+        userController = UserController.getInstance();
+    }
 
     @FXML
     private void handleNextPage(ActionEvent event) throws IOException {
@@ -43,7 +46,11 @@ public class LoginScreenController {
     }
     @FXML
     private void login(ActionEvent event) throws IOException {
-        if(userController.isUserExists(usernameTextField.getText(), passwordTextField.getText())){
+        String username = usernameTextField.getText();
+        String password = passwordTextField.getText();
+        if(userController.isUserExists(username, password)){
+            User currentUser = userController.findUser(username, password);
+            userController.assignCurrentUser(currentUser);
             handleNextPage(event);
         }else{
             wrongLogin.setText("Wrong username and/or password");

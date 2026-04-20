@@ -45,4 +45,12 @@ public class UserController {
     public  boolean isUserExists(String username, String password) {
         return findUser(username, password) != null;
     }
+
+    public void assignCurrentUser(User newUser){
+        currentUser = newUser;
+    }
+
+    public User getCurrentUser(){
+        return currentUser;
+    }
 }
