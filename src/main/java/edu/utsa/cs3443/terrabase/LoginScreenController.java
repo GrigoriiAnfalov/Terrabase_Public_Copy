@@ -9,10 +9,13 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import model.User;
+import model.UserController;
 
 //import java.awt.*;
 //import java.awt.event.ActionEvent;
 import java.io.IOException;
+import java.sql.SQLOutput;
 
 public class LoginScreenController {
 
@@ -28,6 +31,10 @@ public class LoginScreenController {
     @FXML
     Text wrongLogin;
 
+    private UserController userController = UserController.getInstance();
+
+    //userController = UserController.getInstance();
+
     @FXML
     private void handleNextPage(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("welcomeScreen.fxml"));
@@ -36,8 +43,7 @@ public class LoginScreenController {
     }
     @FXML
     private void login(ActionEvent event) throws IOException {
-        if((usernameTextField.getText().equals("admin") && passwordTextField.getText().equals("admin"))
-                || (usernameTextField.getText().equals("User1") && passwordTextField.getText().equals("1234"))){
+        if(userController.isUserExists(usernameTextField.getText(), passwordTextField.getText())){
             handleNextPage(event);
         }else{
             wrongLogin.setText("Wrong username and/or password");
