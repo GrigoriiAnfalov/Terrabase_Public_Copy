@@ -1,0 +1,16 @@
+.bodybg{
+    -fx-background-image: url("imageIcons/Forest_background_12.jpg");
+    -fx-background-size: 100% 100%;
+}
+
+.vbox-background {
+    /* Path to your image file */
+    -fx-background-image: url("/imageIcons/Forest_background_12.jpg");
+
+    /* Ensure the image covers the entire VBox area */
+    -fx-background-size: 100% 100%;
+
+    /* Set repetition and position if needed */
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+}
