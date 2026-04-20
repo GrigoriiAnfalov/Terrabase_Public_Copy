@@ -50,6 +50,14 @@
                 <Font size="20.0" />
             </font>
         </Button>
+        <Button fx:id="registerButton" mnemonicParsing="false" onAction="#gotoRegistration" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-background-color: 9c9e9b;" text="Create Account" textAlignment="CENTER">
+            <VBox.margin>
+                <Insets bottom="20.0" left="85.0" right="85.0" top="20.0" />
+            </VBox.margin>
+            <font>
+                <Font size="20.0" />
+            </font>
+        </Button>
       <Separator opacity="0.0" prefWidth="200.0" />
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
          <children>

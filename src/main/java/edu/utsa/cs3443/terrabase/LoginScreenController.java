@@ -43,4 +43,11 @@ public class LoginScreenController {
             wrongLogin.setText("Wrong username and/or password");
         }
     }
+
+    @FXML
+    private void gotoRegistration(ActionEvent event) throws IOException {
+        Parent newRoot = FXMLLoader.load(getClass().getResource("RegistrationScreen.fxml"));
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.getScene().setRoot(newRoot);
+    }
 }
