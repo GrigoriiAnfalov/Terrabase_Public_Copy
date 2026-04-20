@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
@@ -31,6 +32,25 @@ public class WelcomeScreenController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
+    private void switchToCharacterScene(String selectedCharacter) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("CharacterScreen.fxml"));
+            Parent root = loader.load();
+
+            // Pass data to next controller
+            CharacterScreenController controller = loader.getController();
+
+            // Get stage from ListView (no event needed)
+            Stage stage = (Stage) characterList.getScene().getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     // initializes and populates the listView.
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -43,10 +63,12 @@ public class WelcomeScreenController implements Initializable {
         String selected = characterList.getSelectionModel().getSelectedItem();
         if (selected != null) {
             handleSelection(selected);
+            switchToCharacterScene(selected);
         }
     }
 
     private void handleSelection(String item) {
         System.out.println("Selected: " + item);
+
     }
 }

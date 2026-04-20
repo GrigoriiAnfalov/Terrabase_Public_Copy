@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.AppearanceScreenController">
+    <children>
+        <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;" textAlignment="CENTER" onAction="#goBack">
+            <VBox.margin>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </VBox.margin>
+            <font>
+                <Font size="34.0" />
+            </font>
+            <graphic>
+                <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" scaleX="2.0" scaleY="2.0">
+                    <image>
+                        <Image url="@../../../../imageIcons/backButtonIcon.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+        <Label fx:id="welcomeText" text="Character Appearance">
+            <VBox.margin>
+                <Insets bottom="20.0" top="20.0" />
+            </VBox.margin>
+            <font>
+                <Font name="System Bold" size="50.0" />
+            </font>
+        </Label>
+      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Outfit ID: #Hair ID: #Hair Color: 0xFFFFFFEye Color: 0xFFFFFFShirt Color: 0xFFFFFFUnderShirt Color: 0xFFFFFFPants Color: 0xFFFFFFBoots Color: 0xFFFFFF" textAlignment="CENTER" wrappingWidth="604">
+         <font>
+            <Font size="16.0" />
+         </font></Text>
+    </children>
+</VBox>
