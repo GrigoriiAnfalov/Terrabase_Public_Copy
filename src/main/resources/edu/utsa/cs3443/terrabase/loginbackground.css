@@ -1,11 +1,39 @@
-.bodybg{
-    -fx-background-image: url("imageIcons/Forest_background_12.jpg");
+.hallowbg{
+    -fx-background-image: url("/imageIcons/Hallow_background_1.jpg");
+
+    /* Ensure the image covers the entire VBox area */
     -fx-background-size: 100% 100%;
+
+    /* Set repetition and position if needed */
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
 }
 
-.vbox-background {
+.forestbg {
     /* Path to your image file */
     -fx-background-image: url("/imageIcons/Forest_background_12.jpg");
+
+    /* Ensure the image covers the entire VBox area */
+    -fx-background-size: 100% 100%;
+
+    /* Set repetition and position if needed */
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+}
+.underworldbg{
+    /* Path to your image file */
+    -fx-background-image: url("/imageIcons/Underworld_background_1.png");
+
+    /* Ensure the image covers the entire VBox area */
+    -fx-background-size: 100% 100%;
+
+    /* Set repetition and position if needed */
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+}
+.mushroombg{
+    /* Path to your image file */
+    -fx-background-image: url("/imageIcons/Glowing_Mushroom_background_3.jpg");
 
     /* Ensure the image covers the entire VBox area */
     -fx-background-size: 100% 100%;

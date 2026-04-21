@@ -8,9 +8,9 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.InventoryScreenController">
    <top>
-      <VBox prefHeight="807.0" prefWidth="800.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="807.0" prefWidth="800.0" styleClass="hallowbg" stylesheets="@loginbackground.css" BorderPane.alignment="CENTER">
          <children>
-             <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;" textAlignment="CENTER" onAction="#goBack">
+             <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" onAction="#goBack" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;" textAlignment="CENTER">
                  <font>
                      <Font size="34.0" />
                  </font>
