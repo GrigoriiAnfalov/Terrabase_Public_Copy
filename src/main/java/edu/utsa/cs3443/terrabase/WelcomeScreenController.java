@@ -17,6 +17,7 @@ import model.Character;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
@@ -59,7 +60,11 @@ public class WelcomeScreenController implements Initializable {
     // initializes and populates the listView.
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        userController = UserController.getInstance();
+        try {
+            userController = UserController.getInstance();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
         welcomeText.setText("Welcome, " + userController.getCurrentUser().getUsername() + "!");
         
         characterList.setItems(FXCollections.observableArrayList(userController.getCurrentUser().getCharacters()));

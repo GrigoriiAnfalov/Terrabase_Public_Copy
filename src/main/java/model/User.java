@@ -6,7 +6,7 @@ public class User {
     private String username;
     private String password;
 
-    ArrayList<Character> characters;
+    private ArrayList<Character> characters;
 
     public User(String username, String password){
         this.username = username;

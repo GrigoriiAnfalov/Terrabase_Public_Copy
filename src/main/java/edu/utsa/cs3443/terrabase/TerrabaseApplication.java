@@ -14,6 +14,7 @@ import javafx.application.Application.*;
 public class TerrabaseApplication extends Application {
     public static void main(String[] args) throws SQLException {
 
+        /*
         String dbUrl = "jdbc:sqlite:" + System.getProperty("user.dir") + "/database/data.sqlite";
         Connection conn = null;
         conn = DriverManager.getConnection(dbUrl);
@@ -24,9 +25,7 @@ public class TerrabaseApplication extends Application {
             System.out.println("ID: " + rs.getString("username") + ", Password: " + rs.getString("password"));
 
         }
-
-
-
+        */
 
         launch(args);
     }

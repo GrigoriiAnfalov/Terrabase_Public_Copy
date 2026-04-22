@@ -15,6 +15,7 @@ import model.UserController;
 //import java.awt.*;
 //import java.awt.event.ActionEvent;
 import java.io.IOException;
+import java.sql.SQLException;
 import java.sql.SQLOutput;
 
 public class LoginScreenController {
@@ -34,7 +35,7 @@ public class LoginScreenController {
     private UserController userController;
 
     @FXML
-    private void initialize(){
+    private void initialize() throws SQLException {
         userController = UserController.getInstance();
     }
 
