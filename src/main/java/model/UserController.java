@@ -25,25 +25,18 @@ public class UserController {
     public void loadUsers() throws SQLException {
         users.clear();
         users.add(new User("admin", "admin"));
-        users.add(new User("User1", "1234"));
         DBController dbController = DBController.getInstance();
         dbController.getUsers(users);
 
         for(int i = 0; i < users.size(); i++){
             System.out.println(users.get(i).getUsername() + ", " + users.get(i).getPassword());
         }
-
-
-        User idk = users.get(1);
-        idk.addCharacter(new Character(0, idk.getUsername(), "char1", 0, 0, 0, 0, 0));
-        idk.addCharacter(new Character(0, idk.getUsername(), "char2", 0, 0, 0, 0, 0));
-        idk.addCharacter(new Character(0, idk.getUsername(), "char3", 0, 0, 0, 0, 0));
-
-        idk = users.get(0);
+/*
+        User idk = users.get(0);
         idk.addCharacter(new Character(0, idk.getUsername(), "admin1", 0, 0, 0, 0, 0));
         idk.addCharacter(new Character(0, idk.getUsername(), "admin2", 0, 0, 0, 0, 0));
         idk.addCharacter(new Character(0, idk.getUsername(), "admin3", 0, 0, 0, 0, 0));
-
+*/
     }
 
     public ArrayList<User> getUsersList() {

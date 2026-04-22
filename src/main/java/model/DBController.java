@@ -33,4 +33,21 @@ public class DBController {
             arr.add(new User(rs.getString("username"), rs.getString("password")));
         }
     }
+
+    public void getCharacters(ArrayList<Character> arr, User user) throws SQLException {
+        String statement;
+        if(user.getUsername().equals("admin")){
+            statement = "SELECT * FROM character";
+        }else{
+            statement = "SELECT * FROM character WHERE username = '" + user.getUsername() + "';";
+        }
+
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        ResultSet rs = pstmt.executeQuery();
+        arr.clear();
+        while (rs.next()) {
+            Character character = new Character(rs.getInt("character_id"), rs.getString("username"), rs.getString("character_name"), rs.getInt("character_difficulty"), rs.getInt("copper_coins"), rs.getInt("silver_coins"), rs.getInt("gold_coins"), rs.getInt("platinum_coins"));
+            arr.add(character);
+        }
+    }
 }
