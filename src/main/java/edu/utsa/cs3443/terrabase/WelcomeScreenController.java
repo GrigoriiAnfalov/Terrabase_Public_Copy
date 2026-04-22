@@ -60,7 +60,7 @@ public class WelcomeScreenController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         userController = UserController.getInstance();
-        welcomeText.setText("Welcome, " + userController.getCurrentUser().getUsername());
+        welcomeText.setText("Welcome, " + userController.getCurrentUser().getUsername() + "!");
         
         characterList.setItems(FXCollections.observableArrayList(userController.getCurrentUser().getCharacters()));
         characterList.setCellFactory(lv -> new javafx.scene.control.ListCell<model.Character>() {

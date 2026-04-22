@@ -26,17 +26,25 @@
                 </ImageView>
             </graphic>
         </Button>
-        <Label fx:id="welcomeText" text="Character Appearance">
+        <Label fx:id="welcomeText" text="Character Appearance" textFill="WHITE">
             <VBox.margin>
                 <Insets bottom="20.0" top="20.0" />
             </VBox.margin>
             <font>
-                <Font name="System Bold" size="50.0" />
+                <Font name="System Bold" size="70.0" />
             </font>
         </Label>
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Outfit ID: #Hair ID: #Hair Color: 0xFFFFFFEye Color: 0xFFFFFFShirt Color: 0xFFFFFFUnderShirt Color: 0xFFFFFFPants Color: 0xFFFFFFBoots Color: 0xFFFFFF" textAlignment="CENTER" wrappingWidth="604">
+      <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Outfit ID: #&#10;Hair ID: #&#10;Hair Color: 0xFFFFFF&#10;Eye Color: 0xFFFFFF&#10;Shirt Color: 0xFFFFFF&#10;Undershirt Color: 0xFFFFFF&#10;Pants Color: 0xFFFFFF&#10;Boots Color: 0xFFFFFF" textAlignment="CENTER" wrappingWidth="604">
          <font>
-            <Font size="16.0" />
+            <Font size="24.0" />
          </font></Text>
+      <ImageView fitHeight="275.0" fitWidth="275.0" pickOnBounds="true" preserveRatio="true">
+         <VBox.margin>
+            <Insets bottom="30.0" top="30.0" />
+         </VBox.margin>
+         <image>
+            <Image url="@../../../../imageIcons/defaultCharAppearance.png" />
+         </image>
+      </ImageView>
     </children>
 </VBox>
