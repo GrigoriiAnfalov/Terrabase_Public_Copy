@@ -31,7 +31,7 @@ public class UserController {
         for(int i = 0; i < users.size(); i++){
             System.out.println(users.get(i).getUsername() + ", " + users.get(i).getPassword());
         }
-        
+
     }
 
     public ArrayList<User> getUsersList() {

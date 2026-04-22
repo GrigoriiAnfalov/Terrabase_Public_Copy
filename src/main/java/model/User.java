@@ -6,6 +6,8 @@ public class User {
     private String username;
     private String password;
 
+    private Character currentCharacter = new Character(0, "test", "test", 0, 0,0,0,0);;
+
     private ArrayList<Character> characters;
 
     public User(String username, String password){
@@ -37,5 +39,13 @@ public class User {
         }
 
         return charactersStrings;
+    }
+
+    public Character getCurrentCharacter() {
+        return currentCharacter;
+    }
+
+    public void setCurrentCharacter(Character currentCharacter) {
+        this.currentCharacter = currentCharacter;
     }
 }

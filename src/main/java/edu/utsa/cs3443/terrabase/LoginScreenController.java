@@ -5,7 +5,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -13,11 +12,8 @@ import model.DBController;
 import model.User;
 import model.UserController;
 
-//import java.awt.*;
-//import java.awt.event.ActionEvent;
 import java.io.IOException;
 import java.sql.SQLException;
-import java.sql.SQLOutput;
 
 public class LoginScreenController {
 

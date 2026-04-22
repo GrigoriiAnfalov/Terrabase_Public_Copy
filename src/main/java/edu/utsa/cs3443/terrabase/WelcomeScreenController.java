@@ -12,6 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
+import model.DBController;
 import model.UserController;
 import model.Character;
 
@@ -30,6 +31,7 @@ public class WelcomeScreenController implements Initializable {
     private Label welcomeText;
 
     private UserController userController;
+    private DBController dbController;
 
     @FXML
     private void logout(ActionEvent event) throws IOException {
@@ -65,6 +67,11 @@ public class WelcomeScreenController implements Initializable {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+        try {
+            dbController = DBController.getInstance();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
         welcomeText.setText("Welcome, " + userController.getCurrentUser().getUsername() + "!");
         
         characterList.setItems(FXCollections.observableArrayList(userController.getCurrentUser().getCharacters()));
@@ -85,12 +92,12 @@ public class WelcomeScreenController implements Initializable {
         Character selected = characterList.getSelectionModel().getSelectedItem();
         if (selected != null) {
             handleSelection(selected);
+            userController.getCurrentUser().setCurrentCharacter(selected);
             switchToCharacterScene(selected);
         }
     }
 
     private void handleSelection(Character item) {
         System.out.println("Selected: " + item);
-
     }
 }
