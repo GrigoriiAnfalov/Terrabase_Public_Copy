@@ -88,13 +88,16 @@ public class InventoryScreenController implements Initializable {
         System.out.println("Selected: " + item);
     }
 
-    private void switchToItemAction(Item selectedCharacter) {
+    private void switchToItemAction(Item selectedItem) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreen.fxml"));
             Parent root = loader.load();
 
             // Pass data to next controller
             ItemActionScreenController controller = loader.getController();
+
+            // Use the method above to pass the data
+            controller.setItem(selectedItem);
 
             // Get stage from ListView (no event needed)
             Stage stage = (Stage) inventoryList.getScene().getWindow();
