@@ -10,7 +10,7 @@
    <top>
       <VBox BorderPane.alignment="CENTER">
          <children>
-             <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" onAction="#goBack" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;" textAlignment="CENTER">
+             <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" onAction="#goBack" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 50em;" textAlignment="CENTER">
                  <font>
                      <Font size="34.0" />
                  </font>

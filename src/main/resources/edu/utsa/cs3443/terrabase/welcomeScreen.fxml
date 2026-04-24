@@ -20,7 +20,7 @@
             <Insets bottom="40.0" left="20.0" right="20.0" top="40.0" />
          </VBox.margin>
       </ListView>
-      <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#logout" prefHeight="40.0" prefWidth="750.0" text="Log Out">
+      <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#logout" prefHeight="40.0" prefWidth="750.0" text="Log Out" style="-fx-background-radius: 10;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;">
          <VBox.margin>
             <Insets bottom="20.0" left="85.0" right="85.0" top="20.0" />
          </VBox.margin>
