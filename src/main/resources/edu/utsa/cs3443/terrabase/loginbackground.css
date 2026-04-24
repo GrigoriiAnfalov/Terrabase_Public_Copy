@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 @font-face {
-    src: url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+    src: url('/font/Terraria.TTF');
 }
 .hallowbg {
     -fx-background-image: url("/imageIcons/Hallow_background_1.jpg");
@@ -40,4 +40,12 @@
 .press-start-2p-regular {
     -fx-font-family: "Press Start 2P", system-ui;
     -fx-font-size: 30px;
+}
+.terririaFont20px{
+    -fx-font-family: "Andy";
+    -fx-font-size: 20px;
+}
+.terririaFont70px{
+    -fx-font-family: "Andy";
+    -fx-font-size: 70px;
 }
