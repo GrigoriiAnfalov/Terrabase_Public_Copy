@@ -74,4 +74,10 @@ public class DBController {
             inventory.addItem(getItem(rs.getInt("item_id")), rs.getInt("item_quantity"));
         }
     }
+
+    public void addUser(String username, String password) throws SQLException {
+        String statement = "INSERT INTO user VALUES ('" + username + "', '" + password + "');";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
+    }
 }
