@@ -7,7 +7,7 @@ public class Inventory {
     private Map<Item, Integer> items = new HashMap<>();
 
     public void addItem(Item item, int quantity) {
-        items.put(item, items.getOrDefault(item, 0) + quantity);
+        items.put(item,  quantity);
     }
 
     public void removeItem(Item item, int quantity) {
@@ -25,5 +25,7 @@ public class Inventory {
         return items.getOrDefault(item, 0);
     }
 
-
+    public Map<Item, Integer> getItems() {
+        return items;
+    }
 }

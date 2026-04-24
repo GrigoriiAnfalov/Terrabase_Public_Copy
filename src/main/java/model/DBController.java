@@ -34,6 +34,17 @@ public class DBController {
         }
     }
 
+    public Item getItem(int id) throws SQLException {
+        String statement = "SELECT * from item WHERE item_id = '" + id + "';";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        ResultSet rs = pstmt.executeQuery();
+        Item item = null;
+        while (rs.next()) {
+            item = new Item(rs.getInt("item_id"), rs.getString("Name"), rs.getInt("item_rarity"), rs.getInt("droppable"), rs.getInt("craftable"), rs.getInt("lootbag"), rs.getInt("quest_reward"), rs.getInt("plunder"));
+        }
+        return item;
+    }
+
     public void getCharacters(ArrayList<Character> arr, User user) throws SQLException {
         String statement;
         if(user.getUsername().equals("admin")){
@@ -53,14 +64,14 @@ public class DBController {
 
 
     public void getInventory(Character character) throws SQLException {
-        String statement = "select ib.item_id, ib.item_quantity from inventory_bridge ib Join inventory i ON i.inventory_id = ib.inventory_id WHERE i.character_id='';";
+        String statement = "select ib.item_id, ib.item_quantity from inventory_bridge ib Join inventory i ON i.inventory_id = ib.inventory_id WHERE i.character_id='" + character.getCharacter_id() + "';";
 
         PreparedStatement pstmt = conn.prepareStatement(statement);
         ResultSet rs = pstmt.executeQuery();
-        //arr.clear();
+        Inventory inventory = character.getInventory();
         while (rs.next()) {
-            //Character character = new Character(rs.getInt("character_id"), rs.getString("username"), rs.getString("character_name"), rs.getInt("character_difficulty"), rs.getInt("copper_coins"), rs.getInt("silver_coins"), rs.getInt("gold_coins"), rs.getInt("platinum_coins"));
-            //arr.add(character);
+            //System.out.println(rs.getInt("item_id") + ", " + rs.getInt("item_quantity"));
+            inventory.addItem(getItem(rs.getInt("item_id")), rs.getInt("item_quantity"));
         }
     }
 }

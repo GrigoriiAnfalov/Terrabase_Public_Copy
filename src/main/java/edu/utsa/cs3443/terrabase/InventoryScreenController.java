@@ -13,16 +13,23 @@ import javafx.stage.Stage;
 import javafx.scene.control.ListCell;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import model.Character;
+import model.DBController;
 import model.Item;
+import model.UserController;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class InventoryScreenController implements Initializable {
 
     @FXML
     ListView<Item> inventoryList;
+
+    private UserController userController;
+    private DBController dbController;
 
     @FXML
     private void goBack(ActionEvent event) throws IOException {
@@ -33,10 +40,27 @@ public class InventoryScreenController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        Item item1 = new Item(2, "Dirt Block", 0, 0, 0, 0, 0, 0);
-        Item item2 = new Item(1, "Iron Pickaxe", 1, 0, 0, 0, 0, 0);
+        //Item item1 = new Item(2, "Dirt Block", 0, 0, 0, 0, 0, 0);
+        //Item item2 = new Item(1, "Iron Pickaxe", 1, 0, 0, 0, 0, 0);
+        try {
+            dbController = DBController.getInstance();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+            userController = UserController.getInstance();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
 
-        inventoryList.setItems(FXCollections.observableArrayList(item1, item2));
+
+        Character currChar = userController.getCurrentUser().getCurrentCharacter();
+        try {
+            dbController.getInventory(currChar);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        inventoryList.setItems(FXCollections.observableArrayList(currChar.getInventory().getItems().keySet()));
 
         inventoryList.setCellFactory(param -> new ListCell<Item>() {
             private ImageView imageView = new ImageView();

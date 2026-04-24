@@ -21,6 +21,7 @@ public class Character {
         this.silver_coins = silver_coins;
         this.gold_coins = gold_coins;
         this.platinum_coins = platinum_coins;
+        inventory = new Inventory();
     }
 
     public int getCharacter_id() {
