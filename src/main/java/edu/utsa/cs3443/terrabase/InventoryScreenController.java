@@ -21,12 +21,14 @@ import model.UserController;
 import java.io.IOException;
 import java.net.URL;
 import java.sql.SQLException;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class InventoryScreenController implements Initializable {
 
     @FXML
-    ListView<Item> inventoryList;
+    //ListView<Item> inventoryList;
+    ListView<Map.Entry<Item, Integer>> inventoryList;
 
     private UserController userController;
     private DBController dbController;
@@ -60,20 +62,35 @@ public class InventoryScreenController implements Initializable {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-        inventoryList.setItems(FXCollections.observableArrayList(currChar.getInventory().getItems().keySet()));
+/*
+        inventoryList.setCellFactory(lv -> new ListCell<Map.Entry<Item, Integer>>() {
 
-        inventoryList.setCellFactory(param -> new ListCell<Item>() {
+            private HBox content;
+            private Label keyLabel;
+            private Label valueLabel;
+
+            {
+                keyLabel = new Label();
+                valueLabel = new Label();
+                content = new HBox(10, keyLabel, valueLabel);
+            }
+*/
+        inventoryList.setItems(FXCollections.observableArrayList(currChar.getInventory().getItems().entrySet()));
+
+        inventoryList.setCellFactory(param -> new ListCell<Map.Entry<Item, Integer>>() {
             private ImageView imageView = new ImageView();
 
             @Override
-            protected void updateItem(Item item, boolean empty) {
-                super.updateItem(item, empty);
+            protected void updateItem(Map.Entry<Item, Integer> entry, boolean empty) {
+                super.updateItem(entry, empty);
 
-                if (empty || item == null) {
+                if (empty || entry == null) {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    setText(item.getName());
+                    Item item = entry.getKey();
+                    int quantity = entry.getValue();
+                    setText(item.getName() + " - " + quantity);
 
                     try {
                         String imagePath = "/images/" + item.getId() + ".png";
@@ -101,7 +118,7 @@ public class InventoryScreenController implements Initializable {
 
     @FXML
     private void onListClick() {
-        Item selected = inventoryList.getSelectionModel().getSelectedItem();
+        Item selected = inventoryList.getSelectionModel().getSelectedItem().getKey();
         if (selected != null) {
             handleSelection(selected);
             switchToItemAction(selected);
