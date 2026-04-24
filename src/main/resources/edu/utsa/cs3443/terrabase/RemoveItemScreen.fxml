@@ -23,12 +23,12 @@
             </ImageView>
          </graphic>
       </Button>
-      <Label fx:id="removeItemText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" text="REMOVE ITEM" textAlignment="CENTER" textFill="WHITE">
+      <Label fx:id="removeItemText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="REMOVE ITEM" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="System Bold" size="70.0" />
          </font>
       </Label>
-      <Label fx:id="itemNameText" alignment="CENTER" prefHeight="10.0" prefWidth="900.0" text="Item Name" textAlignment="CENTER" textFill="WHITE">
+      <Label fx:id="itemNameText" alignment="CENTER" prefHeight="10.0" prefWidth="900.0" styleClass="terririaFont40px" stylesheets="@loginbackground.css" text="Item Name" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font size="40.0" />
          </font>
@@ -48,7 +48,7 @@
             <Insets bottom="20.0" top="20.0" />
          </VBox.margin>
       </HBox>
-      <Button fx:id="removeItemButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-background-color: 9c9e9b;" text="Remove" textAlignment="CENTER">
+      <Button fx:id="removeItemButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-background-color: 9c9e9b;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Remove" textAlignment="CENTER">
          <VBox.margin>
             <Insets bottom="20.0" left="85.0" right="85.0" top="20.0" />
          </VBox.margin>

@@ -23,12 +23,12 @@
             </ImageView>
          </graphic>
       </Button>
-      <Label fx:id="removeItemText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" text="ITEM ACTION" textAlignment="CENTER" textFill="WHITE">
+      <Label fx:id="removeItemText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="ITEM ACTION" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="System Bold" size="70.0" />
          </font>
       </Label>
-      <Label fx:id="itemNameText" alignment="CENTER" prefHeight="10.0" prefWidth="900.0" text="Item Name" textAlignment="CENTER" textFill="WHITE">
+      <Label fx:id="itemNameText" alignment="CENTER" prefHeight="10.0" prefWidth="900.0" styleClass="terririaFont40px" stylesheets="@loginbackground.css" text="Item Name" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font size="40.0" />
          </font>

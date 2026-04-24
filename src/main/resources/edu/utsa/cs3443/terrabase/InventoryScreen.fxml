@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" styleClass="hallowbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.InventoryScreenController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" styleClass="hallowbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.InventoryScreenController">
    <top>
       <VBox BorderPane.alignment="CENTER">
          <children>
@@ -29,7 +25,7 @@
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </VBox.margin>
              </Button>
-             <Label fx:id="InventoryText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" text="Inventory" textAlignment="CENTER" textFill="WHITE">
+             <Label fx:id="InventoryText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="Inventory" textAlignment="CENTER" textFill="WHITE">
                  <font>
                      <Font name="System Bold" size="70.0" />
                  </font>

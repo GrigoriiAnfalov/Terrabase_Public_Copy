@@ -21,7 +21,7 @@
          </VBox.margin>
       </HBox>
         <Separator prefWidth="200.0" />
-        <Label fx:id="loginText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" text="REGISTRATION" textAlignment="CENTER">
+        <Label fx:id="loginText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="REGISTRATION" textAlignment="CENTER">
             <font>
                 <Font name="System Bold" size="70.0" />
             </font>
@@ -33,7 +33,7 @@
             <padding>
                 <Insets top="100.0" />
             </padding></Separator>
-        <TextField fx:id="usernameTextField" alignment="CENTER" prefHeight="45.0" prefWidth="750.0" promptText="Username" style="-fx-background-radius: 10;">
+        <TextField fx:id="usernameTextField" alignment="CENTER" prefHeight="45.0" prefWidth="750.0" promptText="Username" style="-fx-background-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css">
             <VBox.margin>
                 <Insets bottom="20.0" left="85.0" right="85.0" top="20.0" />
             </VBox.margin>
@@ -42,7 +42,7 @@
             </font>
         </TextField>
         <Separator opacity="0.0" prefWidth="200.0" />
-        <TextField fx:id="passwordTextField" alignment="CENTER" prefHeight="45.0" prefWidth="750.0" promptText="Password" style="-fx-background-radius: 10;">
+        <TextField fx:id="passwordTextField" alignment="CENTER" prefHeight="45.0" prefWidth="750.0" promptText="Password" style="-fx-background-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css">
             <VBox.margin>
                 <Insets bottom="20.0" left="85.0" right="85.0" top="20.0" />
             </VBox.margin>
@@ -54,7 +54,7 @@
             <padding>
                 <Insets top="50.0" />
             </padding></Separator>
-        <Button fx:id="registerButton" mnemonicParsing="false" onAction="#register" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-background-color: 9c9e9b;" text="Create Account" textAlignment="CENTER">
+        <Button fx:id="registerButton" mnemonicParsing="false" onAction="#register" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-background-color: #9c9e9b; -fx-border-radius: 10; -fx-border-color: black;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Create Account" textAlignment="CENTER">
             <VBox.margin>
                 <Insets bottom="20.0" left="85.0" right="85.0" top="20.0" />
             </VBox.margin>
