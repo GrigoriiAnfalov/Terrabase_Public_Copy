@@ -47,7 +47,7 @@ public class EquippedItemsController implements Initializable {
 
     private void switchToItemAction(String selectedCharacter) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreen.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromEquipment.fxml"));
             Parent root = loader.load();
 
             // Pass data to next controller

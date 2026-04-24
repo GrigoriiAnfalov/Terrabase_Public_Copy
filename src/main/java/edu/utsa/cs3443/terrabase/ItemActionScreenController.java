@@ -44,6 +44,13 @@ public class ItemActionScreenController {
     }
 
     @FXML
+    private void goBackEquip(ActionEvent event) throws IOException {
+        Parent newRoot = FXMLLoader.load(getClass().getResource("EquippedItems.fxml"));
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.getScene().setRoot(newRoot);
+    }
+
+    @FXML
     private void gotoEditItem(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("EditItemScreen.fxml"));
         Parent root = loader.load();

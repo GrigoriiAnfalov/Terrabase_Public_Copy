@@ -131,7 +131,7 @@ public class InventoryScreenController implements Initializable {
 
     private void switchToItemAction(Item selectedItem) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreen.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromInventory.fxml"));
             Parent root = loader.load();
 
             // Pass data to next controller

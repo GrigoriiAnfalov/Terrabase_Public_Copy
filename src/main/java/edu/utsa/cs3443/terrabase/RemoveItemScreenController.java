@@ -38,7 +38,7 @@ public class RemoveItemScreenController {
 
     @FXML
     private void goBack(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreen.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromInventory.fxml"));
         Parent root = loader.load();
         ItemActionScreenController controller = loader.getController();
         controller.setItem(currentItem);
