@@ -50,4 +50,17 @@ public class DBController {
             arr.add(character);
         }
     }
+
+
+    public void getInventory(Character character) throws SQLException {
+        String statement = "select ib.item_id, ib.item_quantity from inventory_bridge ib Join inventory i ON i.inventory_id = ib.inventory_id WHERE i.character_id='';";
+
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        ResultSet rs = pstmt.executeQuery();
+        //arr.clear();
+        while (rs.next()) {
+            //Character character = new Character(rs.getInt("character_id"), rs.getString("username"), rs.getString("character_name"), rs.getInt("character_difficulty"), rs.getInt("copper_coins"), rs.getInt("silver_coins"), rs.getInt("gold_coins"), rs.getInt("platinum_coins"));
+            //arr.add(character);
+        }
+    }
 }

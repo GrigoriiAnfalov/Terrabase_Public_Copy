@@ -10,6 +10,8 @@ public class Character {
     private int gold_coins;
     private int platinum_coins;
 
+    private Inventory inventory = null;
+
     public Character(int character_id, String username, String name, int difficulty, int copper_coins, int silver_coins, int gold_coins, int platinum_coins) {
         this.character_id = character_id;
         this.username = username;
@@ -83,6 +85,14 @@ public class Character {
 
     public void setPlatinum_coins(int platinum_coins) {
         this.platinum_coins = platinum_coins;
+    }
+
+    public Inventory getInventory() {
+        return inventory;
+    }
+
+    public void setInventory(Inventory inventory) {
+        this.inventory = inventory;
     }
 
     @Override
