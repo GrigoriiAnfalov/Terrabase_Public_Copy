@@ -1,4 +1,8 @@
-.hallowbg{
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@font-face {
+    src: url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+}
+.hallowbg {
     -fx-background-image: url("/imageIcons/Hallow_background_1.jpg");
 
     /* Ensure the image covers the entire VBox area */
@@ -20,7 +24,8 @@
     -fx-background-repeat: no-repeat;
     -fx-background-position: center;
 }
-.underworldbg{
+
+.underworldbg {
     /* Path to your image file */
     -fx-background-image: url("/imageIcons/Underworld_background_1.png");
 
@@ -31,14 +36,8 @@
     -fx-background-repeat: no-repeat;
     -fx-background-position: center;
 }
-.mushroombg{
-    /* Path to your image file */
-    -fx-background-image: url("/imageIcons/Glowing_Mushroom_background_3.jpg");
 
-    /* Ensure the image covers the entire VBox area */
-    -fx-background-size: 100% 100%;
-
-    /* Set repetition and position if needed */
-    -fx-background-repeat: no-repeat;
-    -fx-background-position: center;
+.press-start-2p-regular {
+    -fx-font-family: "Press Start 2P", system-ui;
+    -fx-font-size: 30px;
 }
