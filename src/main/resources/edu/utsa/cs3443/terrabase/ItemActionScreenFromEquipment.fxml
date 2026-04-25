@@ -48,7 +48,7 @@
             <Insets bottom="20.0" top="20.0" />
          </VBox.margin>
       </HBox>
-      <Button fx:id="editItemButton" mnemonicParsing="false" onAction="#gotoEditItem" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" text="Edit Item" textAlignment="CENTER">
+      <Button fx:id="editItemButton" mnemonicParsing="false" onAction="#gotoEditItem" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Edit Item" textAlignment="CENTER">
          <VBox.margin>
             <Insets bottom="20.0" left="85.0" right="85.0" top="20.0" />
          </VBox.margin>
@@ -56,7 +56,7 @@
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="removeItemButton" layoutX="95.0" layoutY="616.0" mnemonicParsing="false" onAction="#gotoRemoveItem" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" text="Remove Item" textAlignment="CENTER">
+      <Button fx:id="removeItemButton" layoutX="95.0" layoutY="616.0" mnemonicParsing="false" onAction="#gotoRemoveItem" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Remove Item" textAlignment="CENTER">
          <font>
             <Font size="20.0" />
          </font>
