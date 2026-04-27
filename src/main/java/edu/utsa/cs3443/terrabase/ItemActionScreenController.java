@@ -78,7 +78,7 @@ public class ItemActionScreenController implements Initializable {
     }
 
     @FXML
-    private void gotoEditItem(ActionEvent event) throws IOException {
+    private void gotoEditItem(ActionEvent event) throws IOException, SQLException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("EditItemScreen.fxml"));
         Parent root = loader.load();
         EditItemScreenController controller = loader.getController();

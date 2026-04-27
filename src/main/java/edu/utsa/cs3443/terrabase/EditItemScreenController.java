@@ -5,13 +5,17 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import model.DBController;
 import model.Item;
+import model.UserController;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class EditItemScreenController {
     @FXML
@@ -20,9 +24,19 @@ public class EditItemScreenController {
     @FXML
     private ImageView itemPicture;
 
+    @FXML
+    private TextField newItemId;
+
+    @FXML
+    private TextField itemQuantity;
+
     private Item currentItem;
 
-    public void setItem(Item item) {
+    private UserController userController;
+    private DBController dbController;
+    public void setItem(Item item) throws SQLException {
+        userController = UserController.getInstance();
+        dbController = DBController.getInstance();
         this.currentItem = item;
         if (item != null) {
             itemNameText.setText(item.getName());
@@ -44,5 +58,11 @@ public class EditItemScreenController {
         controller.setItem(currentItem);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.getScene().setRoot(root);
+    }
+
+    @FXML
+    private void updateItem(ActionEvent event) throws SQLException, IOException {
+        dbController.insertItem(userController.getCurrentUser().getCurrentCharacter(), Integer.parseInt(newItemId.getText()), Integer.parseInt(itemQuantity.getText()));
+        goBack(event);
     }
 }

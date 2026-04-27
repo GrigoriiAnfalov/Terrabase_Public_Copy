@@ -82,6 +82,17 @@ public class DBController {
         //System.out.println(inventory.getItems().size());
     }
 
+    private int getInventoryID(Character character) throws SQLException {
+        String statement = "SELECT i.inventory_id from inventory i Join character c ON i.character_id = c.character_id WHERE c.character_id='" + character.getCharacter_id() + "';";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        ResultSet rs = pstmt.executeQuery();
+        int inventoryID = -1;
+        while (rs.next()) {
+            inventoryID = rs.getInt("inventory_id");
+        }
+        return inventoryID;
+    }
+
     public void addUser(String username, String password) throws SQLException {
         String statement = "INSERT INTO user VALUES ('" + username + "', '" + password + "');";
         PreparedStatement pstmt = conn.prepareStatement(statement);
@@ -96,11 +107,14 @@ public class DBController {
         for(Item item : items.keySet()){
             System.out.println(item.getId());
         }
-        
+
  */
     }
 
-    public void insertItem(){
-
+    public void insertItem(Character character, int id, int quantity) throws SQLException {
+        int invID = getInventoryID(character);
+        String statement = "INSERT INTO inventory_bridge VALUES ('" + id + "', '" + invID + "', '" + quantity + "');";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
     }
 }
