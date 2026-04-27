@@ -27,7 +27,6 @@ import java.util.ResourceBundle;
 public class InventoryScreenController implements Initializable {
 
     @FXML
-    //ListView<Item> inventoryList;
     ListView<Map.Entry<Item, Integer>> inventoryList;
 
     private UserController userController;
@@ -62,19 +61,7 @@ public class InventoryScreenController implements Initializable {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-/*
-        inventoryList.setCellFactory(lv -> new ListCell<Map.Entry<Item, Integer>>() {
 
-            private HBox content;
-            private Label keyLabel;
-            private Label valueLabel;
-
-            {
-                keyLabel = new Label();
-                valueLabel = new Label();
-                content = new HBox(10, keyLabel, valueLabel);
-            }
-*/
         inventoryList.setItems(FXCollections.observableArrayList(currChar.getInventory().getItems().entrySet()));
 
         inventoryList.setCellFactory(param -> new ListCell<Map.Entry<Item, Integer>>() {

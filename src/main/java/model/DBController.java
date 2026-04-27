@@ -73,6 +73,12 @@ public class DBController {
             //System.out.println(rs.getInt("item_id") + ", " + rs.getInt("item_quantity"));
             inventory.addItem(getItem(rs.getInt("item_id")), rs.getInt("item_quantity"));
         }
+        //System.out.println(inventory.getItems().size());
+        int itemsLeft = inventory.getItems().size();
+        for(int i = 0; i < 50 - itemsLeft; i++){
+            inventory.addItem(getItem(0), 0);
+        }
+        //System.out.println(inventory.getItems().size());
     }
 
     public void addUser(String username, String password) throws SQLException {
