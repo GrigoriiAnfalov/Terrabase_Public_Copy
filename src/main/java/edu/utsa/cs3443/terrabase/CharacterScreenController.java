@@ -25,7 +25,6 @@ public class CharacterScreenController implements Initializable {
     @FXML
     Label welcomeText = new Label();
 
-
     @FXML
     private void gotoAppearance(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("AppearanceScreen.fxml"));

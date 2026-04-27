@@ -70,6 +70,7 @@ public class DBController {
         PreparedStatement pstmt = conn.prepareStatement(statement);
         ResultSet rs = pstmt.executeQuery();
         Inventory inventory = character.getInventory();
+        inventory.clearInventory();
         while (rs.next()) {
             //System.out.println(rs.getInt("item_id") + ", " + rs.getInt("item_quantity"));
             inventory.addItem(getItem(rs.getInt("item_id")), rs.getInt("item_quantity"));
@@ -99,16 +100,11 @@ public class DBController {
         pstmt.executeUpdate();
     }
 
-    public void updateInventory(Character character, Item item){
-        Map<Item, Integer> items = character.getInventory().getItems();
-        items.keySet().removeIf(key -> 0 == key.getId());
-
-/*
-        for(Item item : items.keySet()){
-            System.out.println(item.getId());
-        }
-
- */
+    public void deleteItem(Character character, int id) throws SQLException {
+        int invID = getInventoryID(character);
+        String statement = "DELETE from inventory_bridge WHERE inventory_id='" + invID + "' AND item_id='" + id + "';";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
     }
 
     public void insertItem(Character character, int id, int quantity) throws SQLException {

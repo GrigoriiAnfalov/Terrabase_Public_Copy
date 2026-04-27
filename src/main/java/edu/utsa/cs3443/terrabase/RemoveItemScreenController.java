@@ -57,11 +57,9 @@ public class RemoveItemScreenController {
     }
 
     @FXML
-    private void removeItem(ActionEvent event) throws IOException {
-        Inventory inventory = userController.getCurrentUser().getCurrentCharacter().getInventory();
-        inventory.getItems().remove(currentItem);
-        System.out.println(inventory.getItems().size());
-        dbController.updateInventory(userController.getCurrentUser().getCurrentCharacter(), currentItem);
+    private void removeItem(ActionEvent event) throws IOException, SQLException {
+        dbController.deleteItem(userController.getCurrentUser().getCurrentCharacter(), currentItem.getId());
+        currentItem = dbController.getItem(0);
         goBack(event);
     }
 }

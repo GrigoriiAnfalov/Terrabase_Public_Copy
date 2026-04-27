@@ -41,8 +41,6 @@ public class InventoryScreenController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        //Item item1 = new Item(2, "Dirt Block", 0, 0, 0, 0, 0, 0);
-        //Item item2 = new Item(1, "Iron Pickaxe", 1, 0, 0, 0, 0, 0);
         try {
             dbController = DBController.getInstance();
         } catch (SQLException e) {
@@ -123,7 +121,6 @@ public class InventoryScreenController implements Initializable {
             ItemActionScreenController controller = loader.getController();
             controller.setItem(selectedItem);
             Stage stage = (Stage) inventoryList.getScene().getWindow();
-
 
             stage.setScene(new Scene(root));
             stage.show();

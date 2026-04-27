@@ -62,6 +62,10 @@ public class EditItemScreenController {
 
     @FXML
     private void updateItem(ActionEvent event) throws SQLException, IOException {
+        if(currentItem.getId() != 0){
+            dbController.deleteItem(userController.getCurrentUser().getCurrentCharacter(), currentItem.getId());
+        }
+        currentItem = dbController.getItem(Integer.parseInt(newItemId.getText()));
         dbController.insertItem(userController.getCurrentUser().getCurrentCharacter(), Integer.parseInt(newItemId.getText()), Integer.parseInt(itemQuantity.getText()));
         goBack(event);
     }

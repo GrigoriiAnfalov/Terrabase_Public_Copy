@@ -36,4 +36,8 @@ public class Inventory {
         this.currItem = currItem;
         currItemQuantity = getQuantity(currItem);
     }
+
+    public void clearInventory(){
+        items.clear();
+    }
 }
