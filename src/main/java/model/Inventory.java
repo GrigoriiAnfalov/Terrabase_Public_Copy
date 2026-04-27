@@ -6,6 +6,9 @@ import java.util.Map;
 public class Inventory {
     private Map<Item, Integer> items = new HashMap<>();
 
+    private Item currItem = new Item(0, "Empty", 0,0,0,0,0,0);
+    private int currItemQuantity = 0;
+
     public void addItem(Item item, int quantity) {
         items.put(item,  quantity);
     }
@@ -13,11 +16,7 @@ public class Inventory {
     public void removeItem(Item item, int quantity) {
         if (items.containsKey(item)) {
             int current = items.get(item);
-            if (current <= quantity) {
-                items.remove(item);
-            } else {
-                items.put(item, current - quantity);
-            }
+            items.remove(item);
         }
     }
 
@@ -27,5 +26,14 @@ public class Inventory {
 
     public Map<Item, Integer> getItems() {
         return items;
+    }
+
+    public Item getCurrItem() {
+        return currItem;
+    }
+
+    public void setCurrItem(Item currItem) {
+        this.currItem = currItem;
+        currItemQuantity = getQuantity(currItem);
     }
 }

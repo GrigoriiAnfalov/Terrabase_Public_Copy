@@ -2,6 +2,7 @@ package model;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.Map;
 
 public class DBController {
     private static DBController instance;
@@ -85,5 +86,21 @@ public class DBController {
         String statement = "INSERT INTO user VALUES ('" + username + "', '" + password + "');";
         PreparedStatement pstmt = conn.prepareStatement(statement);
         pstmt.executeUpdate();
+    }
+
+    public void updateInventory(Character character, Item item){
+        Map<Item, Integer> items = character.getInventory().getItems();
+        items.keySet().removeIf(key -> 0 == key.getId());
+
+/*
+        for(Item item : items.keySet()){
+            System.out.println(item.getId());
+        }
+        
+ */
+    }
+
+    public void insertItem(){
+
     }
 }

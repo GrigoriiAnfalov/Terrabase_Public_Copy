@@ -3,17 +3,24 @@ package edu.utsa.cs3443.terrabase;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import model.DBController;
+import model.Inventory;
 import model.Item;
+import model.UserController;
 
 import java.io.IOException;
+import java.net.URL;
+import java.sql.SQLException;
+import java.util.ResourceBundle;
 
-public class ItemActionScreenController {
+public class ItemActionScreenController implements Initializable {
     @FXML
     private Label itemNameText;
 
@@ -21,6 +28,23 @@ public class ItemActionScreenController {
     private ImageView itemPicture;
 
     private Item selectedItem;
+
+    private DBController dbController;
+    private UserController userController;
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        try {
+            dbController = DBController.getInstance();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+            userController = UserController.getInstance();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     public void setItem(Item item) {
         this.selectedItem = item;
@@ -34,6 +58,9 @@ public class ItemActionScreenController {
                 System.out.println("Image not found for ID: " + item.getId());
             }
         }
+
+        Inventory inventory = userController.getCurrentUser().getCurrentCharacter().getInventory();
+        inventory.setCurrItem(item);
     }
 
     @FXML
@@ -61,7 +88,7 @@ public class ItemActionScreenController {
     }
 
     @FXML
-    private void gotoRemoveItem(ActionEvent event) throws IOException {
+    private void gotoRemoveItem(ActionEvent event) throws IOException, SQLException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("RemoveItemScreen.fxml"));
         Parent root = loader.load();
         RemoveItemScreenController controller = loader.getController();

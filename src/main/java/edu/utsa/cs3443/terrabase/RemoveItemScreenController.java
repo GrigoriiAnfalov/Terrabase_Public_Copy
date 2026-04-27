@@ -9,9 +9,13 @@ import javafx.stage.Stage;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import model.DBController;
+import model.Inventory;
 import model.Item;
+import model.UserController;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class RemoveItemScreenController {
     @FXML
@@ -22,7 +26,13 @@ public class RemoveItemScreenController {
 
     private Item currentItem;
 
-    public void setItem(Item item) {
+    private UserController userController;
+    private DBController dbController;
+
+    public void setItem(Item item) throws SQLException {
+        userController = UserController.getInstance();
+        dbController = DBController.getInstance();
+
         this.currentItem = item;
         if (item != null) {
             itemNameText.setText(item.getName());
@@ -44,5 +54,14 @@ public class RemoveItemScreenController {
         controller.setItem(currentItem);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.getScene().setRoot(root);
+    }
+
+    @FXML
+    private void removeItem(ActionEvent event) throws IOException {
+        Inventory inventory = userController.getCurrentUser().getCurrentCharacter().getInventory();
+        inventory.getItems().remove(currentItem);
+        System.out.println(inventory.getItems().size());
+        dbController.updateInventory(userController.getCurrentUser().getCurrentCharacter(), currentItem);
+        goBack(event);
     }
 }
