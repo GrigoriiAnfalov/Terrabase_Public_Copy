@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -29,6 +30,9 @@ public class EditItemScreenController {
 
     @FXML
     private TextField itemQuantity;
+
+    @FXML
+    private Text failText;
 
     private Item currentItem;
 
@@ -65,8 +69,13 @@ public class EditItemScreenController {
         if(currentItem.getId() != 0){
             dbController.deleteItem(userController.getCurrentUser().getCurrentCharacter(), currentItem.getId());
         }
-        currentItem = dbController.getItem(Integer.parseInt(newItemId.getText()));
-        dbController.insertItem(userController.getCurrentUser().getCurrentCharacter(), Integer.parseInt(newItemId.getText()), Integer.parseInt(itemQuantity.getText()));
-        goBack(event);
+        if(Integer.parseInt(newItemId.getText()) >= 0 && Integer.parseInt(newItemId.getText()) <= 6146){
+            currentItem = dbController.getItem(Integer.parseInt(newItemId.getText()));
+            dbController.insertItem(userController.getCurrentUser().getCurrentCharacter(), Integer.parseInt(newItemId.getText()), Integer.parseInt(itemQuantity.getText()));
+            goBack(event);
+        }else{
+            failText.setText("This item does not exist. Enter a value between 0 and 6146");
+        }
+
     }
 }

@@ -64,7 +64,7 @@
             <Font size="20.0" />
          </font>
       </TextField>
-      <Button fx:id="editItemButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Edit" textAlignment="CENTER" onAction="#updateItem">
+      <Button fx:id="editItemButton" mnemonicParsing="false" onAction="#updateItem" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Edit" textAlignment="CENTER">
          <VBox.margin>
             <Insets bottom="20.0" left="85.0" right="85.0" top="10.0" />
          </VBox.margin>
@@ -72,5 +72,6 @@
             <Font size="20.0" />
          </font>
       </Button>
+      <Text fx:id="" fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" textAlignment="CENTER" wrappingWidth="809.7294921875" />
    </children>
 </VBox>

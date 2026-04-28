@@ -36,15 +36,7 @@
          <padding>
             <Insets top="50.0" />
          </padding></Separator>
-      <Button mnemonicParsing="false" onAction="#gotoAppearance" prefHeight="118.0" prefWidth="268.0" style="-fx-background-radius: 10;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Edit Appearance">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Button>
-      <Separator opacity="0" prefWidth="200.0">
-         <padding>
-            <Insets top="50.0" />
-         </padding></Separator>
+
         <Button mnemonicParsing="false" onAction="#gotoInventory" prefHeight="118.0" prefWidth="268.0" style="-fx-background-radius: 10;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Edit Inventory">
             <font>
                 <Font size="20.0" />
@@ -63,5 +55,15 @@
                 <Font size="20.0" />
             </font>
         </Button>
+        <Separator opacity="0" prefWidth="200.0">
+            <padding>
+                <Insets top="50.0" />
+            </padding></Separator>
+        <Button mnemonicParsing="false" onAction="#gotoAppearance" prefHeight="118.0" prefWidth="268.0" style="-fx-background-radius: 10;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Edit Appearance">
+            <font>
+                <Font size="20.0" />
+            </font>
+        </Button>
+
     </children>
 </VBox>
