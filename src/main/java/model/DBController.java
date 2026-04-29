@@ -113,4 +113,25 @@ public class DBController {
         PreparedStatement pstmt = conn.prepareStatement(statement);
         pstmt.executeUpdate();
     }
+
+    public void getEquipment(Character character, ArrayList<Item> items) throws SQLException {
+        String statement = "select * from equipment WHERE character_id='" + character.getCharacter_id() + "';";
+
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        ResultSet rs = pstmt.executeQuery();
+        items.clear();
+        while (rs.next()) {
+            //System.out.println(rs.getInt("item_id") + ", " + rs.getInt("item_quantity"));
+            //inventory.addItem(getItem(rs.getInt("item_id")), rs.getInt("item_quantity"));
+            items.add(getItem(rs.getInt("head_item_id")));
+            items.add(getItem(rs.getInt("chest_item_id")));
+            items.add(getItem(rs.getInt("legs_item_id")));
+            items.add(getItem(rs.getInt("accessory1_id")));
+            items.add(getItem(rs.getInt("accessory2_id")));
+            items.add(getItem(rs.getInt("accessory3_id")));
+            items.add(getItem(rs.getInt("accessory4_id")));
+            items.add(getItem(rs.getInt("accessory5_id")));
+        }
+
+    }
 }

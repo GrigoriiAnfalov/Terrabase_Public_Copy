@@ -49,7 +49,7 @@ public class ItemActionScreenController implements Initializable {
     public void setItem(Item item) {
         this.selectedItem = item;
         if (item != null) {
-            itemNameText.setText(item.getName());
+            itemNameText.setText(item.getId() + ", " + item.getName());
             try {
                 String imagePath = "/images/" + item.getId() + ".png";
                 Image img = new Image(getClass().getResourceAsStream(imagePath));

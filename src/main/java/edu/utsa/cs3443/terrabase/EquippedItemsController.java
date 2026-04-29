@@ -8,16 +8,27 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
+import model.DBController;
+import model.Item;
+import model.UserController;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class EquippedItemsController implements Initializable {
     @FXML
-    ListView<String> itemsList;
+    ListView<Item> itemsList;
+
+    private DBController dbController;
+    private UserController userController;
 
     @FXML
     private void goBack(ActionEvent event) throws IOException {
@@ -28,31 +39,91 @@ public class EquippedItemsController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        String[] items = {"Head Slot", "Chest Slot", "Legs Slot", "Accessory 1", "Accessory 2", "Accessory 3", "Accessory 4", "Accessory 5"};
+        try {
+            dbController = DBController.getInstance();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        try {
+            userController = UserController.getInstance();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        String[] items1 = {"Head Slot", "Chest Slot", "Legs Slot", "Accessory 1", "Accessory 2", "Accessory 3", "Accessory 4", "Accessory 5"};
+
+        ArrayList<Item> items = new ArrayList<>();
+
+        try {
+            dbController.getEquipment(userController.getCurrentUser().getCurrentCharacter(), items);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
         itemsList.setItems(FXCollections.observableArrayList(items));
+
+        itemsList.setCellFactory(param -> new ListCell<Item>() {
+            private ImageView imageView = new ImageView();
+
+            @Override
+            protected void updateItem(Item item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+
+                    setText(item.getName());
+
+                    try {
+                        String imagePath = "/images/" + item.getId() + ".png";
+                        URL imgUrl = getClass().getResource(imagePath);
+
+                        if (imgUrl != null) {
+                            Image img = new Image(imgUrl.toExternalForm());
+                            imageView.setImage(img);
+                            imageView.setFitHeight(32);
+                            imageView.setFitWidth(32);
+                            imageView.setPreserveRatio(true);
+
+                            setGraphic(imageView);
+                        } else {
+                            setGraphic(null);
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        setGraphic(null);
+                    }
+                }
+            }
+        });
+
+        //itemsList.setItems(FXCollections.observableArrayList(items1));
     }
 
     @FXML
     private void onListClick() {
-        String selected = itemsList.getSelectionModel().getSelectedItem();
+        Item selected = itemsList.getSelectionModel().getSelectedItem();
         if (selected != null) {
             handleSelection(selected);
             switchToItemAction(selected);
         }
     }
 
-    private void handleSelection(String item) {
+    private void handleSelection(Item item) {
         System.out.println("Selected: " + item);
     }
 
-    private void switchToItemAction(String selectedCharacter) {
+    private void switchToItemAction(Item selectedCharacter) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromEquipment.fxml"));
             Parent root = loader.load();
 
             // Pass data to next controller
             ItemActionScreenController controller = loader.getController();
-
+            controller.setItem(selectedCharacter);
             // Get stage from ListView (no event needed)
             Stage stage = (Stage) itemsList.getScene().getWindow();
 

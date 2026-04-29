@@ -43,7 +43,7 @@ public class EditItemScreenController {
         dbController = DBController.getInstance();
         this.currentItem = item;
         if (item != null) {
-            itemNameText.setText(item.getName());
+            itemNameText.setText(item.getId() + ", " + item.getName());
             try {
                 String imagePath = "/images/" + item.getId() + ".png";
                 Image img = new Image(getClass().getResourceAsStream(imagePath));
