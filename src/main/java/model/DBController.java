@@ -114,24 +114,45 @@ public class DBController {
         pstmt.executeUpdate();
     }
 
-    public void getEquipment(Character character, ArrayList<Item> items) throws SQLException {
+    public void getEquipment(Character character) throws SQLException {
         String statement = "select * from equipment WHERE character_id='" + character.getCharacter_id() + "';";
 
         PreparedStatement pstmt = conn.prepareStatement(statement);
         ResultSet rs = pstmt.executeQuery();
-        items.clear();
+        Equipment equipment = character.getEquipment();
         while (rs.next()) {
-            //System.out.println(rs.getInt("item_id") + ", " + rs.getInt("item_quantity"));
-            //inventory.addItem(getItem(rs.getInt("item_id")), rs.getInt("item_quantity"));
-            items.add(getItem(rs.getInt("head_item_id")));
-            items.add(getItem(rs.getInt("chest_item_id")));
-            items.add(getItem(rs.getInt("legs_item_id")));
-            items.add(getItem(rs.getInt("accessory1_id")));
-            items.add(getItem(rs.getInt("accessory2_id")));
-            items.add(getItem(rs.getInt("accessory3_id")));
-            items.add(getItem(rs.getInt("accessory4_id")));
-            items.add(getItem(rs.getInt("accessory5_id")));
+            equipment.addItems(getItem(rs.getInt("head_item_id")), getItem(rs.getInt("chest_item_id")), getItem(rs.getInt("legs_item_id")),getItem(rs.getInt("accessory1_id")),getItem(rs.getInt("accessory2_id")),getItem(rs.getInt("accessory3_id")),getItem(rs.getInt("accessory4_id")),getItem(rs.getInt("accessory5_id")));
+        }
+    }
+
+    public void deleteEquipment(Character character) throws SQLException {
+        String statement = "DELETE from equipment WHERE character_id='" + character.getCharacter_id() + "';";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
+    }
+
+    public void updateEquipment(Character character) throws SQLException {
+        ArrayList<Item> items = character.getEquipment().getItems();
+        String idk = "";
+        idk += "'";
+        idk += character.getCharacter_id();
+        idk += "',";
+        idk += "'";
+        idk += character.getCharacter_id();
+        idk += "',";
+
+        for(int i = 0; i < 7; i++){
+            idk += "'";
+            idk += items.get(i).getId();
+            idk += "',";
         }
 
+        idk += "'";
+        idk += items.get(7).getId();
+        idk += "'";
+        //System.out.println(idk);
+        String statement = "INSERT INTO equipment VALUES (" + idk + ");";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
     }
 }

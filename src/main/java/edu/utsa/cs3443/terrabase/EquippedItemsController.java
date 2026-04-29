@@ -56,10 +56,12 @@ public class EquippedItemsController implements Initializable {
         ArrayList<Item> items = new ArrayList<>();
 
         try {
-            dbController.getEquipment(userController.getCurrentUser().getCurrentCharacter(), items);
+            dbController.getEquipment(userController.getCurrentUser().getCurrentCharacter());
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+
+        items = userController.getCurrentUser().getCurrentCharacter().getEquipment().getItems();
 
         itemsList.setItems(FXCollections.observableArrayList(items));
 

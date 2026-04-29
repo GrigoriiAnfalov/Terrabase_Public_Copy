@@ -9,13 +9,11 @@ import javafx.stage.Stage;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import model.DBController;
-import model.Inventory;
-import model.Item;
-import model.UserController;
+import model.*;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class RemoveItemScreenController {
     @FXML
@@ -57,9 +55,36 @@ public class RemoveItemScreenController {
     }
 
     @FXML
+    private void goBackEquip(ActionEvent event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromEquipment.fxml"));
+        Parent root = loader.load();
+        ItemActionScreenController controller = loader.getController();
+        controller.setItem(currentItem);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.getScene().setRoot(root);
+    }
+
+    @FXML
     private void removeItem(ActionEvent event) throws IOException, SQLException {
         dbController.deleteItem(userController.getCurrentUser().getCurrentCharacter(), currentItem.getId());
         currentItem = dbController.getItem(0);
         goBack(event);
+    }
+
+    @FXML
+    private void removeItemEquip(ActionEvent event) throws IOException, SQLException {
+        ArrayList<Item> equipment = userController.getCurrentUser().getCurrentCharacter().getEquipment().getItems();
+        for(int i = 0 ; i < equipment.size(); i++){
+            if(equipment.get(i).getId() == currentItem.getId()) {
+                equipment.set(i, dbController.getItem(0));
+                i = 8;
+            }
+        }
+        //userController.getCurrentUser().getCurrentCharacter().getEquipment().setItems(equipment);
+
+        dbController.deleteEquipment(userController.getCurrentUser().getCurrentCharacter());
+        currentItem = dbController.getItem(0);
+        dbController.updateEquipment(userController.getCurrentUser().getCurrentCharacter());
+        goBackEquip(event);
     }
 }

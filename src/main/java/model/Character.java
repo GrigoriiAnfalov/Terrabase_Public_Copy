@@ -11,6 +11,7 @@ public class Character {
     private int platinum_coins;
 
     private Inventory inventory = null;
+    private Equipment equipment = null;
 
     public Character(int character_id, String username, String name, int difficulty, int copper_coins, int silver_coins, int gold_coins, int platinum_coins) {
         this.character_id = character_id;
@@ -22,6 +23,7 @@ public class Character {
         this.gold_coins = gold_coins;
         this.platinum_coins = platinum_coins;
         inventory = new Inventory();
+        equipment = new Equipment();
     }
 
     public int getCharacter_id() {
@@ -94,6 +96,14 @@ public class Character {
 
     public void setInventory(Inventory inventory) {
         this.inventory = inventory;
+    }
+
+    public void setEquipment(Equipment equipment){
+        this.equipment = equipment;
+    }
+
+    public Equipment getEquipment(){
+        return equipment;
     }
 
     @Override

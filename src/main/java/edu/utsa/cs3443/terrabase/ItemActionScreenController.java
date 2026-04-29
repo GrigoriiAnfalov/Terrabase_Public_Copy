@@ -96,4 +96,24 @@ public class ItemActionScreenController implements Initializable {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.getScene().setRoot(root);
     }
+
+    @FXML
+    private void gotoEditItemEquip(ActionEvent event) throws IOException, SQLException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("EditItemScreenFromEquipment.fxml"));
+        Parent root = loader.load();
+        EditItemScreenController controller = loader.getController();
+        controller.setItem(selectedItem);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.getScene().setRoot(root);
+    }
+
+    @FXML
+    private void gotoRemoveItemEquip(ActionEvent event) throws IOException, SQLException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("RemoveItemScreenFromEquipment.fxml"));
+        Parent root = loader.load();
+        RemoveItemScreenController controller = loader.getController();
+        controller.setItem(selectedItem);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.getScene().setRoot(root);
+    }
 }

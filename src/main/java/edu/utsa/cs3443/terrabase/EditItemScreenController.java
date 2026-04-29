@@ -11,12 +11,14 @@ import javafx.stage.Stage;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import model.Character;
 import model.DBController;
 import model.Item;
 import model.UserController;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class EditItemScreenController {
     @FXML
@@ -65,6 +67,16 @@ public class EditItemScreenController {
     }
 
     @FXML
+    private void goBackEquip(ActionEvent event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromEquipment.fxml"));
+        Parent root = loader.load();
+        ItemActionScreenController controller = loader.getController();
+        controller.setItem(currentItem);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.getScene().setRoot(root);
+    }
+
+    @FXML
     private void updateItem(ActionEvent event) throws SQLException, IOException {
         if(currentItem.getId() != 0){
             dbController.deleteItem(userController.getCurrentUser().getCurrentCharacter(), currentItem.getId());
@@ -76,6 +88,26 @@ public class EditItemScreenController {
         }else{
             failText.setText("This item does not exist. Enter a value between 0 and 6146");
         }
+    }
 
+    @FXML
+    private void updateItemEquip(ActionEvent event) throws SQLException, IOException {
+        if(Integer.parseInt(newItemId.getText()) >= 0 && Integer.parseInt(newItemId.getText()) <= 6146){
+
+            ArrayList<Item> equipment = userController.getCurrentUser().getCurrentCharacter().getEquipment().getItems();
+            for(int i = 0 ; i < equipment.size(); i++){
+                if(equipment.get(i).getId() == currentItem.getId()) {
+                    equipment.set(i, dbController.getItem(Integer.parseInt(newItemId.getText())));
+                    i = 8;
+                }
+            }
+
+            currentItem = dbController.getItem(Integer.parseInt(newItemId.getText()));
+            dbController.deleteEquipment(userController.getCurrentUser().getCurrentCharacter());
+            dbController.updateEquipment(userController.getCurrentUser().getCurrentCharacter());
+            goBackEquip(event);
+        }else{
+            failText.setText("This item does not exist. Enter a value between 0 and 6146");
+        }
     }
 }

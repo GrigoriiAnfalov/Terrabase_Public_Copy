@@ -88,7 +88,7 @@ public class WelcomeScreenController implements Initializable {
     }
 
     @FXML
-    private void onListClick() {
+    private void onListClick() throws SQLException {
         Character selected = characterList.getSelectionModel().getSelectedItem();
         if (selected != null) {
             handleSelection(selected);
@@ -97,7 +97,9 @@ public class WelcomeScreenController implements Initializable {
         }
     }
 
-    private void handleSelection(Character item) {
+    private void handleSelection(Character item) throws SQLException {
+        //dbController.getEquipment(item);
+        //dbController.updateEquipment(item);
         System.out.println("Selected: " + item);
     }
 }

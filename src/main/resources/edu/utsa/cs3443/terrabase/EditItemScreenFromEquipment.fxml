@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" styleClass="hallowbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.EditItemScreenController">
+   <children>
+      <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" onAction="#goBackEquip" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em; -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 50em;" textAlignment="CENTER">
+         <VBox.margin>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </VBox.margin>
+         <font>
+            <Font size="34.0" />
+         </font>
+         <graphic>
+            <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" scaleX="2.0" scaleY="2.0">
+               <image>
+                  <Image url="@../../../../imageIcons/backButtonIcon.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Label fx:id="editItemText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="EDIT ITEM" textAlignment="CENTER" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="70.0" />
+         </font>
+      </Label>
+      <Label fx:id="itemNameText" alignment="CENTER" prefHeight="10.0" prefWidth="900.0" styleClass="terririaFont40px" stylesheets="@loginbackground.css" text="Item Name" textAlignment="CENTER" textFill="WHITE">
+         <font>
+            <Font size="40.0" />
+         </font>
+         <VBox.margin>
+            <Insets bottom="10.0" top="10.0" />
+         </VBox.margin>
+      </Label>
+      <HBox alignment="CENTER" prefHeight="230.0" prefWidth="800.0">
+         <children>
+            <ImageView fx:id="itemPicture" fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+               <HBox.margin>
+                  <Insets bottom="40.0" top="40.0" />
+               </HBox.margin>
+            </ImageView>
+         </children>
+         <VBox.margin>
+            <Insets bottom="20.0" top="20.0" />
+         </VBox.margin>
+      </HBox>
+      <TextField fx:id="newItemId" alignment="CENTER" prefHeight="45.0" prefWidth="750.0" promptText="New Item ID" style="-fx-background-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css">
+         <VBox.margin>
+            <Insets bottom="5.0" left="85.0" right="85.0" top="10.0" />
+         </VBox.margin>
+         <font>
+            <Font size="20.0" />
+         </font>
+      </TextField>
+      <TextField fx:id="itemQuantity" alignment="CENTER" prefHeight="45.0" prefWidth="750.0" promptText="Item Quantity" style="-fx-background-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css">
+         <VBox.margin>
+            <Insets bottom="5.0" left="85.0" right="85.0" top="10.0" />
+         </VBox.margin>
+         <font>
+            <Font size="20.0" />
+         </font>
+      </TextField>
+      <Button fx:id="editItemButton" mnemonicParsing="false" onAction="#updateItemEquip" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Edit" textAlignment="CENTER">
+         <VBox.margin>
+            <Insets bottom="20.0" left="85.0" right="85.0" top="10.0" />
+         </VBox.margin>
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Button>
+      <Text fx:id="" fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" textAlignment="CENTER" wrappingWidth="809.7294921875" />
+   </children>
+</VBox>
