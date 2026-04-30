@@ -194,4 +194,26 @@ public class DBController {
         PreparedStatement pstmt = conn.prepareStatement(statement);
         pstmt.executeUpdate();
     }
+
+    public void deleteCharacter(Character character) throws SQLException {
+        String statement = "delete from appearance WHERE character_id='" + character.getCharacter_id() + "';";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
+
+        statement = "delete from equipment WHERE character_id='" + character.getCharacter_id() + "';";
+        pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
+
+        statement = "delete from inventory_bridge WHERE inventory_id='" + getInventoryID(character) + "';";
+        pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
+
+        statement = "delete from character WHERE character_id='" + character.getCharacter_id() + "';";
+        pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
+
+        statement = "delete from inventory WHERE character_id='" + character.getCharacter_id() + "';";
+        pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
+    }
 }

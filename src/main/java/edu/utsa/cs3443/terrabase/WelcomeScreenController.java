@@ -11,6 +11,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import model.DBController;
 import model.UserController;
@@ -83,12 +86,36 @@ public class WelcomeScreenController implements Initializable {
         
         characterList.setItems(FXCollections.observableArrayList(userController.getCurrentUser().getCharacters()));
         characterList.setCellFactory(lv -> new javafx.scene.control.ListCell<model.Character>() {
+            private Button deleteButton = new Button("Delete");
+            private Label label = new Label();
+            private HBox hbox = new HBox();
+
+            {
+                hbox.setSpacing(10);
+                Region spacer = new Region();
+                HBox.setHgrow(spacer, Priority.ALWAYS);
+                hbox.getChildren().addAll(label, spacer, deleteButton);
+
+                deleteButton.setOnAction(e -> {
+                    Character item = getItem();
+                    if (item != null) {
+                        characterList.getItems().remove(item);
+                        try {
+                            dbController.deleteCharacter(item);
+                        } catch (SQLException ex) {
+                            throw new RuntimeException(ex);
+                        }
+                    }
+                });
+            }
+
             protected void updateItem(Character p, boolean empty) {
                 super.updateItem(p, empty);
                 if (empty || p == null) {
                     setText(null);
                 } else {
-                    setText(p.toString());
+                    label.setText(p.toString());
+                    setGraphic(hbox);
                 }
             }
         });
