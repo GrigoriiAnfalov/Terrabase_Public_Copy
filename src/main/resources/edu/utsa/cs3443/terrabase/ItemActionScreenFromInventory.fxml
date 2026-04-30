@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: 795548;" styleClass="hallowbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.ItemActionScreenController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" styleClass="hallowbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.ItemActionScreenController">
    <children>
       <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" onAction="#goBack" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em; -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 50em;" textAlignment="CENTER">
          <VBox.margin>
