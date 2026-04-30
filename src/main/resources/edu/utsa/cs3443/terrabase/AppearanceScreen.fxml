@@ -31,7 +31,7 @@
                 <Font name="System Bold" size="70.0" />
             </font>
         </Label>
-      <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="terririaFont24px" text="Outfit ID: #&#10;Hair ID: #&#10;Hair Color: 0xFFFFFF&#10;Eye Color: 0xFFFFFF&#10;Shirt Color: 0xFFFFFF&#10;Undershirt Color: 0xFFFFFF&#10;Pants Color: 0xFFFFFF&#10;Boots Color: 0xFFFFFF" textAlignment="CENTER" wrappingWidth="604">
+      <Text fx:id="appearanceText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="terririaFont24px" text="Outfit ID: #&#10;Hair ID: #&#10;Hair Color: 0xFFFFFF&#10;Eye Color: 0xFFFFFF&#10;Shirt Color: 0xFFFFFF&#10;Undershirt Color: 0xFFFFFF&#10;Pants Color: 0xFFFFFF&#10;Boots Color: 0xFFFFFF" textAlignment="CENTER" wrappingWidth="604">
          <font>
             <Font size="24.0" />
          </font></Text>

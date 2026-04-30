@@ -216,4 +216,24 @@ public class DBController {
         pstmt = conn.prepareStatement(statement);
         pstmt.executeUpdate();
     }
+
+    public ArrayList<String> getAppearance(Character character) throws SQLException {
+        String statement = "select * from appearance WHERE character_id='" + character.getCharacter_id() + "';";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        ResultSet rs = pstmt.executeQuery();
+        ArrayList<String> look = new ArrayList<>();
+
+        while(rs.next()) {
+            look.add(rs.getString("outfit_id"));
+            look.add(rs.getString("hair_id"));
+            look.add(rs.getString("hair_color_hex"));
+            look.add(rs.getString("eye_color_hex"));
+            look.add(rs.getString("shirt_color_hex"));
+            look.add(rs.getString("undershirt_color_hex"));
+            look.add(rs.getString("pants_color_hex"));
+            look.add(rs.getString("boots_color_hex"));
+        }
+
+        return look;
+    }
 }
