@@ -40,6 +40,13 @@ public class WelcomeScreenController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
+    @FXML
+    private void createCharacter(ActionEvent event) throws IOException {
+        Parent newRoot = FXMLLoader.load(getClass().getResource("CreateCharacterScreen.fxml"));
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.getScene().setRoot(newRoot);
+    }
+
     private void switchToCharacterScene(Character selectedCharacter) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("CharacterScreen.fxml"));
@@ -100,6 +107,7 @@ public class WelcomeScreenController implements Initializable {
     private void handleSelection(Character item) throws SQLException {
         //dbController.getEquipment(item);
         //dbController.updateEquipment(item);
+        //System.out.println(dbController.getNextCharacterId());
         System.out.println("Selected: " + item);
     }
 }

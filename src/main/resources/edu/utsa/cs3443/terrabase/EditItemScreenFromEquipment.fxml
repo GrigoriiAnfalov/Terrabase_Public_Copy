@@ -72,6 +72,6 @@
             <Font size="20.0" />
          </font>
       </Button>
-      <Text fx:id="" fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" textAlignment="CENTER" wrappingWidth="809.7294921875" />
+      <Text fx:id="failText" fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" textAlignment="CENTER" wrappingWidth="809.7294921875" />
    </children>
 </VBox>

@@ -155,4 +155,43 @@ public class DBController {
         PreparedStatement pstmt = conn.prepareStatement(statement);
         pstmt.executeUpdate();
     }
+
+    public int getNextCharacterId() throws SQLException {
+        String statement = "select character_id from character ORDER BY CAST(character_id AS INTEGER) DESC Limit 1;";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        ResultSet rs = pstmt.executeQuery();
+        int inventoryID = -1;
+        while (rs.next()) {
+            inventoryID = rs.getInt("character_id");
+        }
+        return inventoryID + 1;
+    }
+
+    public void createNewCharacter(String username, String name, int difficulty, int hairId, String hairHex, String eyeHex, int outfitId, String shirtHex, String underHex, String pantsHex, String bootsHex) throws SQLException {
+        int nextId = getNextCharacterId();
+        String statement = "INSERT INTO character VALUES ('" + nextId + "', '" + username + "', '" + name + "', '" + difficulty + "', '0', '0', '0', '0');";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
+        createNewInventory(nextId);
+        createNewAppearance(nextId, hairId, hairHex, eyeHex, outfitId, shirtHex, underHex, pantsHex, bootsHex);
+        createNewEquipment(nextId);
+    }
+
+    public void createNewInventory(int id) throws SQLException {
+        String statement = "INSERT INTO inventory VALUES('" + id + "', '" + id + "')";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
+    }
+
+    public void createNewAppearance(int id, int hairId, String hairHex, String eyeHex, int outfitId, String shirtHex, String underHex, String pantsHex, String bootsHex) throws SQLException {
+        String statement = String.format("INSERT INTO appearance VALUES('%d', '%d', '%d', '%s', '%s', '%d', '%s', '%s', '%s', '%s')", id, id, hairId, hairHex, eyeHex, outfitId, shirtHex, underHex, pantsHex, bootsHex);
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
+    }
+
+    public void createNewEquipment(int id) throws SQLException {
+        String statement = String.format("INSERT INTO equipment VALUES('%d', '%d', '0', '0', '0', '0', '0', '0', '0', '0')", id, id);
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        pstmt.executeUpdate();
+    }
 }

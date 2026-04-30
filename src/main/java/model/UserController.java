@@ -51,6 +51,15 @@ public class UserController {
         return findUser(username, password) != null;
     }
 
+    public boolean ifUserExists(String username){
+        for(User user: users){
+            if(user.getUsername().equals(username)){
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void assignCurrentUser(User newUser){
         currentUser = newUser;
     }
