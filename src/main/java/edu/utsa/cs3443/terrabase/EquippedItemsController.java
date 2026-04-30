@@ -75,7 +75,11 @@ public class EquippedItemsController implements Initializable {
                     setGraphic(null);
                 } else {
 
-                    setText(item.getName());
+                    try {
+                        setText(item.getId() + " | " + item.getName() + " | " + dbController.getRarity(item.getRarity()) + item.getObtainment());
+                    } catch (SQLException e) {
+                        throw new RuntimeException(e);
+                    }
 
                     try {
                         String imagePath = "/images/" + item.getId() + ".png";

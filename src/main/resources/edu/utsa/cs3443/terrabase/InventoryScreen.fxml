@@ -33,7 +33,7 @@
 
              <ListView fx:id="inventoryList" fixedCellSize="40.0" onMouseClicked="#onListClick" prefHeight="499.0">
                  <VBox.margin>
-                     <Insets bottom="40.0" left="20.0" right="20.0" top="40.0" />
+                     <Insets bottom="40.0" left="20.0" right="20.0" top="0.0" />
                  </VBox.margin>
              </ListView>
          </children>

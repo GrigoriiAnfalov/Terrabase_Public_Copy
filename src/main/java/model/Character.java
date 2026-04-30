@@ -109,14 +109,16 @@ public class Character {
     @Override
     public String toString(){
     String summary = "";
+    summary += username;
+    summary += " | ";
     summary += character_id;
-    summary += "| ";
+    summary += " | ";
     summary += name;
-    summary += "| ";
+    summary += " | ";
     summary += "difficulty";
     summary += ": ";
     summary += difficulty;
-    summary += "| ";
+    summary += " | ";
     return summary;
     }
 }

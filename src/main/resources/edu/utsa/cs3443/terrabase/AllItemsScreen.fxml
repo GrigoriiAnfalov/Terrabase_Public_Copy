@@ -22,10 +22,10 @@
                      </ImageView>
                  </graphic>
                <VBox.margin>
-                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                  <Insets bottom="0" left="20.0" right="20.0" top="20.0" />
                </VBox.margin>
              </Button>
-             <Label fx:id="InventoryText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="Inventory" textAlignment="CENTER" textFill="WHITE">
+             <Label fx:id="InventoryText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="Items" textAlignment="CENTER" textFill="WHITE">
                  <font>
                      <Font name="System Bold" size="70.0" />
                  </font>

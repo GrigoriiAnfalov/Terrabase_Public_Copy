@@ -75,7 +75,7 @@ public class InventoryScreenController implements Initializable {
                 } else {
                     Item item = entry.getKey();
                     int quantity = entry.getValue();
-                    setText(item.getName() + " - " + quantity);
+                    setText(item.getId() + "| " + item.getName() + " | " + quantity);
 
                     try {
                         String imagePath = "/images/" + item.getId() + ".png";
