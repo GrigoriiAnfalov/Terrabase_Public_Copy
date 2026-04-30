@@ -236,4 +236,27 @@ public class DBController {
 
         return look;
     }
+
+    public String getRarity(int rar) throws SQLException {
+        String statement = "select item_rarity_name from item_rarity WHERE iditem_rarity='" + rar + "' LIMIT 1;";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        ResultSet rs = pstmt.executeQuery();
+
+        String rarity = "";
+        while(rs.next()){
+            rarity = rs.getString("item_rarity_name");
+        }
+        return rarity;
+    }
+
+    public void getXItems(ArrayList<Item> arr, int size, int offset) throws SQLException {
+        //String statement = "select item_id from item limit '"+size+"' OFFSET '"+offset+"';";
+        String statement = "SELECT * from item limit '"+size+"' OFFSET '"+offset+"';";
+        PreparedStatement pstmt = conn.prepareStatement(statement);
+        ResultSet rs = pstmt.executeQuery();
+        arr.clear();
+        while (rs.next()) {
+            arr.add(new Item(rs.getInt("item_id"), rs.getString("Name"), rs.getInt("item_rarity"), rs.getInt("droppable"), rs.getInt("craftable"), rs.getInt("lootbag"), rs.getInt("quest_reward"), rs.getInt("plunder")));
+        }
+    }
 }

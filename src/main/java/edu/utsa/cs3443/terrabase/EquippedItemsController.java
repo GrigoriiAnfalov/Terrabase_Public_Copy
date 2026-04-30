@@ -51,8 +51,6 @@ public class EquippedItemsController implements Initializable {
             throw new RuntimeException(e);
         }
 
-        String[] items1 = {"Head Slot", "Chest Slot", "Legs Slot", "Accessory 1", "Accessory 2", "Accessory 3", "Accessory 4", "Accessory 5"};
-
         ArrayList<Item> items = new ArrayList<>();
 
         try {

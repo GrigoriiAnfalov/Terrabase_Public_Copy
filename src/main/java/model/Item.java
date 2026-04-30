@@ -29,4 +29,49 @@ public class Item {
         return name;
     }
 
+    public int getRarity() {
+        return rarity;
+    }
+
+    public int getDroppable() {
+        return droppable;
+    }
+
+    public int getCraftable() {
+        return craftable;
+    }
+
+    public int getLootbag() {
+        return lootbag;
+    }
+
+    public int getQuest() {
+        return quest;
+    }
+
+    public int getPlunder() {
+        return plunder;
+    }
+
+    public String getObtainment(){
+        String idk = " |";
+        if(droppable == 1){
+            idk += " Droppable |";
+        }
+        if(craftable == 1){
+            idk += " Craftable |";
+        }
+        if(lootbag == 1){
+            idk += " From Lootbags |";
+        }
+        if(quest == 1){
+            idk += " From Quests |";
+        }
+        if(plunder == 1){
+            idk += " From World |";
+        }
+
+        return idk;
+    }
+
 }

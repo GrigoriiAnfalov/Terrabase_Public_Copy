@@ -68,4 +68,10 @@ public class CharacterScreenController implements Initializable {
         String characterName = userController.getCurrentUser().getCurrentCharacter().getName();
         welcomeText.setText(characterName);
     }
+
+    public void gotoAllItems(ActionEvent event) throws IOException {
+        Parent newRoot = FXMLLoader.load(getClass().getResource("AllItemsScreen.fxml"));
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.getScene().setRoot(newRoot);
+    }
 }
