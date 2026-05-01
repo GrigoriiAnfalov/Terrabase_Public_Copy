@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import model.DBController;
@@ -56,6 +57,8 @@ public class LoginScreenController {
 
             handleNextPage(event);
         }else{
+
+            wrongLogin.setFont(Font.loadFont(getClass().getResourceAsStream("/font/Terraria.TTF"), 18));
             wrongLogin.setText("Wrong username and/or password");
         }
     }

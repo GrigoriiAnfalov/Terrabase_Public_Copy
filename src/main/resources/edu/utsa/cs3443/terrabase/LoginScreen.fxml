@@ -54,6 +54,10 @@
          <padding>
             <Insets top="50.0" />
          </padding></Separator>
+      <Text fx:id="wrongLogin" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" translateX="280.0">
+         <font>
+            <Font size="18.0" />
+         </font></Text>
         <Button fx:id="loginButton" mnemonicParsing="false" onAction="#login" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 9; -fx-border-radius: 10; -fx-border-color: black; -fx-background-color: #9c9e9b; -fx-border-width: 2;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Log In" textAlignment="CENTER">
             <VBox.margin>
                 <Insets bottom="20.0" left="85.0" right="85.0" top="20.0" />
@@ -71,11 +75,7 @@
             </font>
         </Button>
       <Separator opacity="0.0" prefWidth="200.0" />
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
-         <children>
-            <Text fx:id="wrongLogin" fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" />
-         </children>
-      </HBox>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" />
     </children>
    <opaqueInsets>
       <Insets />
