@@ -25,5 +25,5 @@ public class Equipment {
     public ArrayList<Item> getItems(){
         return items;
     }
-    
+
 }
