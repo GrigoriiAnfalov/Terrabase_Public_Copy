@@ -25,12 +25,5 @@ public class Equipment {
     public ArrayList<Item> getItems(){
         return items;
     }
-
-    public void setItems(ArrayList<Item> items){
-        items.clear();
-        this.items = items;
-        for(int i = 0; i < 8; i++){
-            System.out.println(items.get(i).getId());
-        }
-    }
+    
 }
