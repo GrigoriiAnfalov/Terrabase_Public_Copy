@@ -24,21 +24,8 @@ public class User {
         return username;
     }
 
-    public void addCharacter(Character character){
-        characters.add(character);
-    }
-
     public ArrayList<Character> getCharacters() {
         return characters;
-    }
-
-    public String[] getCharactersString(){
-        String[] charactersStrings = new String[characters.size()];
-        for(int i = 0; i < charactersStrings.length; i++){
-            charactersStrings[i] = characters.get(i).toString();
-        }
-
-        return charactersStrings;
     }
 
     public Character getCurrentCharacter() {
