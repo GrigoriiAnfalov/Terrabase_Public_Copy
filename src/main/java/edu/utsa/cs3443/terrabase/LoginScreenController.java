@@ -57,7 +57,6 @@ public class LoginScreenController {
 
             handleNextPage(event);
         }else{
-
             wrongLogin.setFont(Font.loadFont(getClass().getResourceAsStream("/font/Terraria.TTF"), 18));
             wrongLogin.setText("Wrong username and/or password");
         }

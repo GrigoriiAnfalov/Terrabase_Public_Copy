@@ -48,7 +48,8 @@
             <Insets bottom="20.0" top="20.0" />
          </VBox.margin>
       </HBox>
-      <TextField fx:id="newItemId" alignment="CENTER" prefHeight="45.0" prefWidth="750.0" promptText="New Item ID" style="-fx-background-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css">
+      <Text fx:id="failText" fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" textAlignment="CENTER" translateY="-20.0" wrappingWidth="809.7294921875" />
+      <TextField fx:id="newItemId" alignment="CENTER" prefHeight="45.0" prefWidth="750.0" promptText="New Item ID" style="-fx-background-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" translateY="-20.0">
          <VBox.margin>
             <Insets bottom="5.0" left="85.0" right="85.0" top="10.0" />
          </VBox.margin>
@@ -56,7 +57,7 @@
             <Font size="20.0" />
          </font>
       </TextField>
-      <TextField fx:id="itemQuantity" alignment="CENTER" prefHeight="45.0" prefWidth="750.0" promptText="Item Quantity" style="-fx-background-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css">
+      <TextField fx:id="itemQuantity" alignment="CENTER" prefHeight="45.0" prefWidth="750.0" promptText="Item Quantity" style="-fx-background-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" translateY="-20.0">
          <VBox.margin>
             <Insets bottom="5.0" left="85.0" right="85.0" top="10.0" />
          </VBox.margin>
@@ -64,7 +65,7 @@
             <Font size="20.0" />
          </font>
       </TextField>
-      <Button fx:id="editItemButton" mnemonicParsing="false" onAction="#updateItem" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Edit" textAlignment="CENTER">
+      <Button fx:id="editItemButton" mnemonicParsing="false" onAction="#updateItem" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10; -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Edit" textAlignment="CENTER" translateY="-20.0">
          <VBox.margin>
             <Insets bottom="20.0" left="85.0" right="85.0" top="10.0" />
          </VBox.margin>
@@ -72,6 +73,5 @@
             <Font size="20.0" />
          </font>
       </Button>
-      <Text fx:id="failText" fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" textAlignment="CENTER" wrappingWidth="809.7294921875" />
    </children>
 </VBox>

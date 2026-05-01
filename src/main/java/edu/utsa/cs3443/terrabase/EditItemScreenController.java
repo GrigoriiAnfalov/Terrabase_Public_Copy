@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.TextField;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
@@ -86,6 +87,7 @@ public class EditItemScreenController {
             dbController.insertItem(userController.getCurrentUser().getCurrentCharacter(), Integer.parseInt(newItemId.getText()), Integer.parseInt(itemQuantity.getText()));
             goBack(event);
         }else{
+            failText.setFont(Font.loadFont(getClass().getResourceAsStream("/font/Terraria.TTF"), 18));
             failText.setText("This item does not exist. Enter a value between 0 and 6146");
         }
     }
@@ -107,6 +109,7 @@ public class EditItemScreenController {
             dbController.updateEquipment(userController.getCurrentUser().getCurrentCharacter());
             goBackEquip(event);
         }else{
+            failText.setFont(Font.loadFont(getClass().getResourceAsStream("/font/Terraria.TTF"), 18));
             failText.setText("This item does not exist. Enter a value between 0 and 6146");
         }
     }
