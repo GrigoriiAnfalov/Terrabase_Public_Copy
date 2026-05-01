@@ -33,10 +33,7 @@ public class UserController {
         }
 
     }
-
-    public ArrayList<User> getUsersList() {
-        return users;
-    }
+    
 
     public User findUser(String username, String password) {
         for(User user: users){
