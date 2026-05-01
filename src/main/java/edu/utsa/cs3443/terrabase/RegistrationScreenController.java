@@ -38,7 +38,7 @@ public class RegistrationScreenController {
         String username = usernameTextField.getText();
         String password = passwordTextField.getText();
 
-        if(!userController.isUserExists(username, password)){
+        if(!userController.ifUserExists(username)){
             dbController.addUser(username, password);
             userController.loadUsers();
 
@@ -50,5 +50,12 @@ public class RegistrationScreenController {
         }
 
 
+    }
+
+    @FXML
+    private void gotoLogin(ActionEvent event) throws IOException {
+        Parent newRoot = FXMLLoader.load(getClass().getResource("LoginScreen.fxml"));
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.getScene().setRoot(newRoot);
     }
 }
