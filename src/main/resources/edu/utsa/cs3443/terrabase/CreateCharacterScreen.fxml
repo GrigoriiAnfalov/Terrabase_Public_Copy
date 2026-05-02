@@ -1,25 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
-
 <?import javafx.geometry.Insets?>
-<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" styleClass="hallowbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.CreateCharacterController">
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" styleClass="hallowbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.CreateCharacterController">
     <children>
-        <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" onAction="#goBack" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 50em;" textAlignment="CENTER">
-            <font>
-                <Font size="34.0" />
-            </font>
-            <graphic>
-                <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" scaleX="2.0" scaleY="2.0">
-                    <image>
-                        <Image url="@../../../../imageIcons/backButtonIcon.png" />
-                    </image>
-                </ImageView>
-            </graphic>
-        </Button>
+      <HBox prefHeight="100.0" prefWidth="200.0">
+         <children>
+              <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" onAction="#goBack" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 50em;" textAlignment="CENTER">
+                  <font>
+                      <Font size="34.0" />
+                  </font>
+                  <graphic>
+                      <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" scaleX="2.0" scaleY="2.0">
+                          <image>
+                              <Image url="@../../../../imageIcons/backButtonIcon.png" />
+                          </image>
+                      </ImageView>
+                  </graphic>
+               <HBox.margin>
+                  <Insets right="20.0" top="20.0" />
+               </HBox.margin>
+              </Button>
+         </children>
+      </HBox>
         <Label fx:id="welcomeText" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="Character Creation" textFill="WHITE">
             <font>
                 <Font name="System Bold" size="70.0" />
@@ -27,10 +40,10 @@
         </Label>
       <TextField fx:id="usernameField" alignment="CENTER" promptText="Username" />
         <TextField fx:id="characterNameField" alignment="CENTER" promptText="Character Name" />
-      <ChoiceBox fx:id="difficultyChoice" prefHeight="24.0" prefWidth="357.0" />
-        <TextField fx:id="hairIdField" alignment="CENTER" promptText="Hair ID"/>
-        <TextField fx:id="hairColorField" alignment="CENTER" promptText="Hair Color (Hex)"/>
-        <TextField fx:id="eyeColorField" alignment="CENTER" promptText="Eye Color (Hex)"/>
+      <ChoiceBox fx:id="difficultyChoice" prefHeight="26.0" prefWidth="760.0" />
+        <TextField fx:id="hairIdField" alignment="CENTER" promptText="Hair ID" />
+        <TextField fx:id="hairColorField" alignment="CENTER" promptText="Hair Color (Hex)" />
+        <TextField fx:id="eyeColorField" alignment="CENTER" promptText="Eye Color (Hex)" />
         <TextField fx:id="outfitIdField" alignment="CENTER" promptText="Outfit ID" />
         <TextField fx:id="shirtColorField" alignment="CENTER" promptText="Shirt Color (Hex)" />
         <TextField fx:id="underColorField" alignment="CENTER" promptText="Undershirt Color (Hex)" />
@@ -43,7 +56,7 @@
       </ImageView>
         <Button fx:id="createCharacterButton" mnemonicParsing="false" onAction="#createCharacter" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Create Character">
             <VBox.margin>
-                <Insets bottom="20.0" left="85.0" right="85.0" top="20.0" />
+                <Insets bottom="20.0" left="85.0" right="85.0" />
             </VBox.margin>
             <font>
                 <Font size="20.0" />
@@ -51,4 +64,7 @@
         </Button>
         <Text fx:id="failText" fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" textAlignment="CENTER" wrappingWidth="809.7294921875" />
     </children>
+   <padding>
+      <Insets left="20.0" right="20.0" />
+   </padding>
 </VBox>

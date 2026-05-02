@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="900.0" styleClass="forestbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.WelcomeScreenController">
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" styleClass="forestbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.WelcomeScreenController">
    <children>
       <Label fx:id="welcomeText" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="Welcome, [user]!" textFill="WHITE">
          <VBox.margin>
@@ -15,14 +17,14 @@
             <Font name="System Bold" size="70.0" />
          </font>
       </Label>
-      <ListView fx:id="characterList" fixedCellSize="40.0" onMouseClicked="#onListClick" prefHeight="499.0" prefWidth="760.0">
+      <ListView fx:id="characterList" fixedCellSize="40.0" onMouseClicked="#onListClick" prefHeight="500.0" prefWidth="760.0">
          <VBox.margin>
             <Insets bottom="40.0" left="20.0" right="20.0" top="40.0" />
          </VBox.margin>
       </ListView>
       <Button fx:id="createCharacterButton" mnemonicParsing="false" onAction="#createCharacter" prefHeight="40.0" prefWidth="750.0" style="-fx-background-radius: 10;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 10;" styleClass="terririaFont20px" stylesheets="@loginbackground.css" text="Create Character">
          <VBox.margin>
-            <Insets bottom="20.0" left="85.0" right="85.0" top="20.0" />
+            <Insets bottom="20.0" left="85.0" right="85.0" />
          </VBox.margin>
          <font>
             <Font size="20.0" />

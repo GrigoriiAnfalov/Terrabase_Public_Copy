@@ -1,47 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" styleClass="hallowbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.AppearanceScreenController">
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" styleClass="hallowbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.AppearanceScreenController">
     <children>
-        <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" onAction="#goBack" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 50em;" textAlignment="CENTER">
+      <HBox prefHeight="100.0" prefWidth="200.0">
+         <children>
+              <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" onAction="#goBack" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 50em;" textAlignment="CENTER">
+                  <font>
+                      <Font size="34.0" />
+                  </font>
+                  <graphic>
+                      <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" scaleX="2.0" scaleY="2.0">
+                          <image>
+                              <Image url="@../../../../imageIcons/backButtonIcon.png" />
+                          </image>
+                      </ImageView>
+                  </graphic>
+               <HBox.margin>
+                  <Insets left="20.0" right="20.0" top="20.0" />
+               </HBox.margin>
+              </Button>
+         </children>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+      </HBox>
+        <Label fx:id="welcomeText" alignment="CENTER" prefHeight="86.0" prefWidth="849.0" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="Character Appearance" textAlignment="CENTER" textFill="WHITE">
             <VBox.margin>
-                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-            </VBox.margin>
-            <font>
-                <Font size="34.0" />
-            </font>
-            <graphic>
-                <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" scaleX="2.0" scaleY="2.0">
-                    <image>
-                        <Image url="@../../../../imageIcons/backButtonIcon.png" />
-                    </image>
-                </ImageView>
-            </graphic>
-        </Button>
-        <Label fx:id="welcomeText" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="Character Appearance" textFill="WHITE">
-            <VBox.margin>
-                <Insets bottom="20.0" top="20.0" />
+                <Insets bottom="20.0" />
             </VBox.margin>
             <font>
                 <Font name="System Bold" size="70.0" />
             </font>
         </Label>
-      <Text fx:id="appearanceText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="terririaFont24px" text="Outfit ID: #&#10;Hair ID: #&#10;Hair Color: 0xFFFFFF&#10;Eye Color: 0xFFFFFF&#10;Shirt Color: 0xFFFFFF&#10;Undershirt Color: 0xFFFFFF&#10;Pants Color: 0xFFFFFF&#10;Boots Color: 0xFFFFFF" textAlignment="CENTER" wrappingWidth="604">
+      <Text fx:id="appearanceText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="terririaFont24px" text="Outfit ID: #&#10;Hair ID: #&#10;Hair Color: 0xFFFFFF&#10;Eye Color: 0xFFFFFF&#10;Shirt Color: 0xFFFFFF&#10;Undershirt Color: 0xFFFFFF&#10;Pants Color: 0xFFFFFF&#10;Boots Color: 0xFFFFFF" textAlignment="CENTER" wrappingWidth="800.0">
          <font>
             <Font size="24.0" />
          </font></Text>
       <ImageView fitHeight="275.0" fitWidth="275.0" pickOnBounds="true" preserveRatio="true">
-         <VBox.margin>
-            <Insets bottom="30.0" top="30.0" />
-         </VBox.margin>
          <image>
             <Image url="@../../../../imageIcons/defaultCharAppearance.png" />
          </image>
+         <VBox.margin>
+            <Insets top="20.0" />
+         </VBox.margin>
       </ImageView>
     </children>
 </VBox>
