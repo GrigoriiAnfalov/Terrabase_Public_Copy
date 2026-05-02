@@ -7,28 +7,33 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" styleClass="hallowbg" stylesheets="@loginbackground.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.terrabase.InventoryScreenController">
    <top>
-      <VBox BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" BorderPane.alignment="CENTER">
          <children>
-             <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" onAction="#goBack" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 50em;" textAlignment="CENTER">
-                 <font>
-                     <Font size="34.0" />
-                 </font>
-                 <graphic>
-                     <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" scaleX="2.0" scaleY="2.0">
-                         <image>
-                             <Image url="@../../../../imageIcons/backButtonIcon.png" />
-                         </image>
-                     </ImageView>
-                 </graphic>
-               <VBox.margin>
-                  <Insets left="20.0" right="20.0" top="20.0" />
-               </VBox.margin>
-             </Button>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                   <Button fx:id="backButton" maxHeight="70.0" maxWidth="70.0" mnemonicParsing="false" onAction="#goBack" prefHeight="70.0" prefWidth="70.0" style="-fx-background-radius: 50em;  -fx-border-width: 2; -fx-border-color: black; -fx-border-radius: 50em;" textAlignment="CENTER">
+                       <font>
+                           <Font size="34.0" />
+                       </font>
+                       <graphic>
+                           <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" scaleX="2.0" scaleY="2.0">
+                               <image>
+                                   <Image url="@../../../../imageIcons/backButtonIcon.png" />
+                               </image>
+                           </ImageView>
+                       </graphic>
+                     <HBox.margin>
+                        <Insets left="20.0" right="20.0" top="20.0" />
+                     </HBox.margin>
+                   </Button>
+               </children>
+            </HBox>
              <Label fx:id="InventoryText" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="941.0" styleClass="terririaFont70px" stylesheets="@loginbackground.css" text="Inventory" textAlignment="CENTER" textFill="WHITE">
                  <font>
                      <Font name="System Bold" size="70.0" />
