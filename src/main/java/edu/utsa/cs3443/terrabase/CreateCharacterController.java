@@ -20,6 +20,10 @@ import java.sql.SQLException;
 import java.sql.SQLOutput;
 import java.util.ResourceBundle;
 
+/**
+ * Controller class for creating a new character.
+ * Handles user input, validation, and character creation through the database.
+ */
 public class CreateCharacterController implements Initializable {
 
     @FXML
@@ -61,7 +65,12 @@ public class CreateCharacterController implements Initializable {
     private String pantsColor = "0x000000";
     private String bootsColor = "0x000000";
 
-
+    /**
+     * Navigates back to the welcome screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void goBack(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("welcomeScreen.fxml"));
@@ -69,6 +78,13 @@ public class CreateCharacterController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
+    /**
+     * Initializes the controller by setting up controllers,
+     * configuring UI elements, and populating default values.
+     *
+     * @param location the location used to resolve relative paths
+     * @param resources the resources used for localization
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
@@ -94,6 +110,14 @@ public class CreateCharacterController implements Initializable {
         //System.out.println(difficultyChoice.getSelectionModel().getSelectedIndex());
     }
 
+    /**
+     * Creates a new character using user input and stores it in the database.
+     * Performs validation and updates the current user's character list.
+     *
+     * @param event the action event triggered by the user
+     * @throws SQLException if a database error occurs
+     * @throws IOException if navigation fails
+     */
     @FXML
     public void createCharacter(ActionEvent event) throws SQLException, IOException {
         if (!usernameField.getText().isEmpty()) username = usernameField.getText();

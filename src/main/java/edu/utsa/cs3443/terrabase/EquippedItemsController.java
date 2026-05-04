@@ -23,13 +23,24 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
+/**
+ * Controller class for displaying and managing equipped items.
+ * Handles loading the player's equipped items and navigating to item actions.
+ */
 public class EquippedItemsController implements Initializable {
+
     @FXML
     ListView<Item> itemsList;
 
     private DBController dbController;
     private UserController userController;
 
+    /**
+     * Navigates back to the character screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void goBack(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("CharacterScreen.fxml"));
@@ -37,6 +48,12 @@ public class EquippedItemsController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
+    /**
+     * Initializes the controller by loading equipped items and setting up the list view.
+     *
+     * @param location the location used to resolve relative paths
+     * @param resources the resources used for localization
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
@@ -66,6 +83,12 @@ public class EquippedItemsController implements Initializable {
         itemsList.setCellFactory(param -> new ListCell<Item>() {
             private ImageView imageView = new ImageView();
 
+            /**
+             * Updates each cell in the list view with item information and image.
+             *
+             * @param item the item to display
+             * @param empty whether the cell is empty
+             */
             @Override
             protected void updateItem(Item item, boolean empty) {
                 super.updateItem(item, empty);
@@ -107,6 +130,9 @@ public class EquippedItemsController implements Initializable {
         //itemsList.setItems(FXCollections.observableArrayList(items1));
     }
 
+    /**
+     * Handles item selection from the list view and navigates to item actions.
+     */
     @FXML
     private void onListClick() {
         Item selected = itemsList.getSelectionModel().getSelectedItem();
@@ -116,10 +142,20 @@ public class EquippedItemsController implements Initializable {
         }
     }
 
+    /**
+     * Prints the selected item to the console.
+     *
+     * @param item the selected item
+     */
     private void handleSelection(Item item) {
         System.out.println("Selected: " + item);
     }
 
+    /**
+     * Switches to the item action screen for the selected equipped item.
+     *
+     * @param selectedCharacter the selected item
+     */
     private void switchToItemAction(Item selectedCharacter) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromEquipment.fxml"));

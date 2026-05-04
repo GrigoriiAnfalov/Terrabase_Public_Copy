@@ -15,6 +15,10 @@ import model.UserController;
 import java.io.IOException;
 import java.sql.SQLException;
 
+/**
+ * Controller class for handling user registration.
+ * Manages creation of new user accounts and navigation between login and registration screens.
+ */
 public class RegistrationScreenController {
 
     private UserController userController;
@@ -29,6 +33,14 @@ public class RegistrationScreenController {
     @FXML
     private Text wrongLogin;
 
+    /**
+     * Registers a new user if the username does not already exist.
+     * Adds the user to the database and returns to the login screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     * @throws SQLException if a database error occurs
+     */
     @FXML
     private void register(ActionEvent event) throws IOException, SQLException {
 
@@ -48,10 +60,14 @@ public class RegistrationScreenController {
         }else{
             wrongLogin.setText("A user with this username already exists.");
         }
-
-
     }
 
+    /**
+     * Navigates back to the login screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void gotoLogin(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("LoginScreen.fxml"));

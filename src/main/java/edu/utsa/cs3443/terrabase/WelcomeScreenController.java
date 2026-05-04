@@ -25,6 +25,11 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
+/**
+ * Controller class for the welcome screen.
+ * Displays the user's characters, allows character selection, creation, deletion,
+ * and navigation to the character screen.
+ */
 public class WelcomeScreenController implements Initializable {
 
     @FXML
@@ -36,6 +41,12 @@ public class WelcomeScreenController implements Initializable {
     private UserController userController;
     private DBController dbController;
 
+    /**
+     * Logs the user out and returns to the login screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void logout(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("LoginScreen.fxml"));
@@ -43,6 +54,12 @@ public class WelcomeScreenController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
+    /**
+     * Navigates to the character creation screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void createCharacter(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("CreateCharacterScreen.fxml"));
@@ -50,6 +67,11 @@ public class WelcomeScreenController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
+    /**
+     * Switches to the character screen for the selected character.
+     *
+     * @param selectedCharacter the character selected by the user
+     */
     private void switchToCharacterScene(Character selectedCharacter) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("CharacterScreen.fxml"));
@@ -69,7 +91,13 @@ public class WelcomeScreenController implements Initializable {
         }
     }
 
-    // initializes and populates the listView.
+    /**
+     * Initializes the welcome screen by loading the user, database,
+     * greeting text, and character list view.
+     *
+     * @param location the location used to resolve relative paths
+     * @param resources the resources used for localization
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
@@ -82,8 +110,9 @@ public class WelcomeScreenController implements Initializable {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+
         welcomeText.setText("Welcome, " + userController.getCurrentUser().getUsername() + "!");
-        
+
         characterList.setItems(FXCollections.observableArrayList(userController.getCurrentUser().getCharacters()));
         characterList.setCellFactory(lv -> new javafx.scene.control.ListCell<model.Character>() {
             private Button deleteButton = new Button("Delete");
@@ -109,6 +138,12 @@ public class WelcomeScreenController implements Initializable {
                 });
             }
 
+            /**
+             * Updates each cell in the character list with character data.
+             *
+             * @param p the character to display
+             * @param empty whether the cell is empty
+             */
             protected void updateItem(Character p, boolean empty) {
                 super.updateItem(p, empty);
                 if (empty || p == null) {
@@ -121,6 +156,11 @@ public class WelcomeScreenController implements Initializable {
         });
     }
 
+    /**
+     * Handles selection of a character from the list and transitions to the character screen.
+     *
+     * @throws SQLException if a database error occurs
+     */
     @FXML
     private void onListClick() throws SQLException {
         Character selected = characterList.getSelectionModel().getSelectedItem();
@@ -131,10 +171,13 @@ public class WelcomeScreenController implements Initializable {
         }
     }
 
+    /**
+     * Logs the selected character to the console for debugging purposes.
+     *
+     * @param item the selected character
+     * @throws SQLException if a database error occurs
+     */
     private void handleSelection(Character item) throws SQLException {
-        //dbController.getEquipment(item);
-        //dbController.updateEquipment(item);
-        //System.out.println(dbController.getNextCharacterId());
         System.out.println("Selected: " + item);
     }
 }

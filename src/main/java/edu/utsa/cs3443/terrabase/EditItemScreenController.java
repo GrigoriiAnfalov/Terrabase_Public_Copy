@@ -21,7 +21,12 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+/**
+ * Controller class for editing an item.
+ * Allows updating item details in both inventory and equipped items.
+ */
 public class EditItemScreenController {
+
     @FXML
     private Label itemNameText;
 
@@ -41,6 +46,13 @@ public class EditItemScreenController {
 
     private UserController userController;
     private DBController dbController;
+
+    /**
+     * Sets the current item and updates UI elements with its details.
+     *
+     * @param item the item to be edited
+     * @throws SQLException if a database error occurs
+     */
     public void setItem(Item item) throws SQLException {
         userController = UserController.getInstance();
         dbController = DBController.getInstance();
@@ -57,6 +69,12 @@ public class EditItemScreenController {
         }
     }
 
+    /**
+     * Navigates back to the inventory item action screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void goBack(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromInventory.fxml"));
@@ -67,6 +85,12 @@ public class EditItemScreenController {
         stage.getScene().setRoot(root);
     }
 
+    /**
+     * Navigates back to the equipped item action screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void goBackEquip(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromEquipment.fxml"));
@@ -77,6 +101,13 @@ public class EditItemScreenController {
         stage.getScene().setRoot(root);
     }
 
+    /**
+     * Updates an item in the inventory with a new item ID and quantity.
+     *
+     * @param event the action event triggered by the user
+     * @throws SQLException if a database error occurs
+     * @throws IOException if navigation fails
+     */
     @FXML
     private void updateItem(ActionEvent event) throws SQLException, IOException {
         if(currentItem.getId() != 0){
@@ -92,6 +123,13 @@ public class EditItemScreenController {
         }
     }
 
+    /**
+     * Updates an equipped item with a new item ID.
+     *
+     * @param event the action event triggered by the user
+     * @throws SQLException if a database error occurs
+     * @throws IOException if navigation fails
+     */
     @FXML
     private void updateItemEquip(ActionEvent event) throws SQLException, IOException {
         if(Integer.parseInt(newItemId.getText()) >= 0 && Integer.parseInt(newItemId.getText()) <= 6146){

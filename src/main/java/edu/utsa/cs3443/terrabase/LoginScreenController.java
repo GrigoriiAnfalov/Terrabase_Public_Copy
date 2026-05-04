@@ -16,6 +16,10 @@ import model.UserController;
 import java.io.IOException;
 import java.sql.SQLException;
 
+/**
+ * Controller class for handling user login and navigation to other screens.
+ * Validates user credentials and initializes the current user session.
+ */
 public class LoginScreenController {
 
     @FXML
@@ -33,18 +37,38 @@ public class LoginScreenController {
     private UserController userController;
     private DBController dbController;
 
+    /**
+     * Initializes the controller by loading the UserController and DBController instances.
+     *
+     * @throws SQLException if database controller initialization fails
+     */
     @FXML
     private void initialize() throws SQLException {
         userController = UserController.getInstance();
         dbController = DBController.getInstance();
     }
 
+    /**
+     * Navigates to the welcome screen after a successful login.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void handleNextPage(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("welcomeScreen.fxml"));
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.getScene().setRoot(newRoot);
     }
+
+    /**
+     * Validates the user's login credentials and logs the user in if valid.
+     * Loads the user's characters and assigns the current session user.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if navigation fails
+     * @throws SQLException if a database error occurs
+     */
     @FXML
     private void login(ActionEvent event) throws IOException, SQLException {
         String username = usernameTextField.getText();
@@ -62,6 +86,12 @@ public class LoginScreenController {
         }
     }
 
+    /**
+     * Navigates to the registration screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void gotoRegistration(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("RegistrationScreen.fxml"));

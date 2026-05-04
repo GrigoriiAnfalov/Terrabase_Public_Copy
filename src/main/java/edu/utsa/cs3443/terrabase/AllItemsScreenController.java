@@ -25,7 +25,12 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.ResourceBundle;
 
+/**
+ * Controller class for displaying and navigating through all items.
+ * Handles loading items from the database and displaying them in a list view with images.
+ */
 public class AllItemsScreenController implements Initializable {
+
     @FXML
     ListView<Item> itemsList;
 
@@ -33,6 +38,12 @@ public class AllItemsScreenController implements Initializable {
     private DBController dbController;
     private int offset = 0;
 
+    /**
+     * Navigates back to the character screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void goBack(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("CharacterScreen.fxml"));
@@ -40,6 +51,13 @@ public class AllItemsScreenController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
+    /**
+     * Initializes the controller by setting up controllers, loading items,
+     * and configuring the list view cell factory.
+     *
+     * @param location the location used to resolve relative paths
+     * @param resources the resources used for localization
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
@@ -60,6 +78,12 @@ public class AllItemsScreenController implements Initializable {
         itemsList.setCellFactory(param -> new ListCell<Item>() {
             private ImageView imageView = new ImageView();
 
+            /**
+             * Updates each cell in the list view with item data and an optional image.
+             *
+             * @param item the item to display
+             * @param empty whether the cell is empty
+             */
             @Override
             protected void updateItem(Item item, boolean empty) {
                 super.updateItem(item, empty);
@@ -99,6 +123,11 @@ public class AllItemsScreenController implements Initializable {
         });
     }
 
+    /**
+     * Loads a subset of items from the database based on the current offset.
+     *
+     * @param offset the starting index for loading items
+     */
     private void loadItems(int offset) {
         ArrayList<Item> items = new ArrayList<>();
 
@@ -111,12 +140,18 @@ public class AllItemsScreenController implements Initializable {
         itemsList.setItems(FXCollections.observableArrayList(items));
     }
 
+    /**
+     * Loads the next page of items.
+     */
     @FXML
     private void nextPage() {
         offset += 100;
         loadItems(offset);
     }
 
+    /**
+     * Loads the previous page of items.
+     */
     @FXML
     private void prevPage() {
         offset = Math.max(0, offset - 100);

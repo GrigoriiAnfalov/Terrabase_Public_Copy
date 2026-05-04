@@ -16,7 +16,10 @@ import java.net.URL;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
-
+/**
+ * Controller class for displaying a character's appearance details.
+ * Retrieves appearance data from the database and displays it on the screen.
+ */
 public class AppearanceScreenController implements Initializable {
 
     @FXML
@@ -25,6 +28,12 @@ public class AppearanceScreenController implements Initializable {
     DBController dbController;
     UserController userController;
 
+    /**
+     * Navigates back to the character screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void goBack(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("CharacterScreen.fxml"));
@@ -32,6 +41,13 @@ public class AppearanceScreenController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
+    /**
+     * Initializes the controller by retrieving the current character's appearance
+     * from the database and displaying it in the text field.
+     *
+     * @param location the location used to resolve relative paths
+     * @param resources the resources used for localization
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {

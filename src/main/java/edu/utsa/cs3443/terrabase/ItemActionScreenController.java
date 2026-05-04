@@ -20,7 +20,13 @@ import java.net.URL;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
 
+/**
+ * Controller class for handling item actions.
+ * Displays selected item details and navigates to edit or remove screens
+ * for both inventory and equipped items.
+ */
 public class ItemActionScreenController implements Initializable {
+
     @FXML
     private Label itemNameText;
 
@@ -32,6 +38,12 @@ public class ItemActionScreenController implements Initializable {
     private DBController dbController;
     private UserController userController;
 
+    /**
+     * Initializes the controller by loading database and user controllers.
+     *
+     * @param location the location used to resolve relative paths
+     * @param resources the resources used for localization
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
@@ -46,6 +58,12 @@ public class ItemActionScreenController implements Initializable {
         }
     }
 
+    /**
+     * Sets the currently selected item and updates the UI with its details.
+     * Also updates the current inventory selection reference.
+     *
+     * @param item the selected item
+     */
     public void setItem(Item item) {
         this.selectedItem = item;
         if (item != null) {
@@ -63,6 +81,12 @@ public class ItemActionScreenController implements Initializable {
         inventory.setCurrItem(item);
     }
 
+    /**
+     * Navigates back to the inventory screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void goBack(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("InventoryScreen.fxml"));
@@ -70,6 +94,12 @@ public class ItemActionScreenController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
+    /**
+     * Navigates back to the equipped items screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void goBackEquip(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("EquippedItems.fxml"));
@@ -77,6 +107,13 @@ public class ItemActionScreenController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
+    /**
+     * Navigates to the edit item screen (inventory version).
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     * @throws SQLException if a database error occurs
+     */
     @FXML
     private void gotoEditItem(ActionEvent event) throws IOException, SQLException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("EditItemScreen.fxml"));
@@ -87,6 +124,13 @@ public class ItemActionScreenController implements Initializable {
         stage.getScene().setRoot(root);
     }
 
+    /**
+     * Navigates to the remove item screen (inventory version).
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     * @throws SQLException if a database error occurs
+     */
     @FXML
     private void gotoRemoveItem(ActionEvent event) throws IOException, SQLException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("RemoveItemScreen.fxml"));
@@ -97,6 +141,13 @@ public class ItemActionScreenController implements Initializable {
         stage.getScene().setRoot(root);
     }
 
+    /**
+     * Navigates to the edit item screen (equipment version).
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     * @throws SQLException if a database error occurs
+     */
     @FXML
     private void gotoEditItemEquip(ActionEvent event) throws IOException, SQLException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("EditItemScreenFromEquipment.fxml"));
@@ -107,6 +158,13 @@ public class ItemActionScreenController implements Initializable {
         stage.getScene().setRoot(root);
     }
 
+    /**
+     * Navigates to the remove item screen (equipment version).
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     * @throws SQLException if a database error occurs
+     */
     @FXML
     private void gotoRemoveItemEquip(ActionEvent event) throws IOException, SQLException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("RemoveItemScreenFromEquipment.fxml"));

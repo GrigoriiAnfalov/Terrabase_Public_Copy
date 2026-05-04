@@ -24,6 +24,10 @@ import java.sql.SQLException;
 import java.util.Map;
 import java.util.ResourceBundle;
 
+/**
+ * Controller class for displaying and managing the player's inventory.
+ * Handles loading inventory items, displaying quantities, and navigating to item actions.
+ */
 public class InventoryScreenController implements Initializable {
 
     @FXML
@@ -32,6 +36,12 @@ public class InventoryScreenController implements Initializable {
     private UserController userController;
     private DBController dbController;
 
+    /**
+     * Navigates back to the character screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void goBack(ActionEvent event) throws IOException {
         Parent newRoot = FXMLLoader.load(getClass().getResource("CharacterScreen.fxml"));
@@ -39,6 +49,13 @@ public class InventoryScreenController implements Initializable {
         stage.getScene().setRoot(newRoot);
     }
 
+    /**
+     * Initializes the controller by loading the current character's inventory
+     * and setting up the list view with item images and quantities.
+     *
+     * @param location the location used to resolve relative paths
+     * @param resources the resources used for localization
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
@@ -52,7 +69,6 @@ public class InventoryScreenController implements Initializable {
             throw new RuntimeException(e);
         }
 
-
         Character currChar = userController.getCurrentUser().getCurrentCharacter();
         try {
             dbController.getInventory(currChar);
@@ -65,6 +81,12 @@ public class InventoryScreenController implements Initializable {
         inventoryList.setCellFactory(param -> new ListCell<Map.Entry<Item, Integer>>() {
             private ImageView imageView = new ImageView();
 
+            /**
+             * Updates each cell in the inventory list with item data, quantity, and image.
+             *
+             * @param entry the inventory entry (item and quantity)
+             * @param empty whether the cell is empty
+             */
             @Override
             protected void updateItem(Map.Entry<Item, Integer> entry, boolean empty) {
                 super.updateItem(entry, empty);
@@ -101,6 +123,9 @@ public class InventoryScreenController implements Initializable {
         });
     }
 
+    /**
+     * Handles click events on the inventory list and opens item actions.
+     */
     @FXML
     private void onListClick() {
         Item selected = inventoryList.getSelectionModel().getSelectedItem().getKey();
@@ -110,10 +135,20 @@ public class InventoryScreenController implements Initializable {
         }
     }
 
+    /**
+     * Prints the selected item to the console.
+     *
+     * @param item the selected item
+     */
     private void handleSelection(Item item) {
         System.out.println("Selected: " + item);
     }
 
+    /**
+     * Switches to the item action screen for the selected inventory item.
+     *
+     * @param selectedItem the selected item
+     */
     private void switchToItemAction(Item selectedItem) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromInventory.fxml"));

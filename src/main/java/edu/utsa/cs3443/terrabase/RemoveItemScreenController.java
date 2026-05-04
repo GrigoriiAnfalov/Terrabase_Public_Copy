@@ -15,7 +15,12 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+/**
+ * Controller class for handling item removal actions.
+ * Supports removing items from both inventory and equipped items.
+ */
 public class RemoveItemScreenController {
+
     @FXML
     private Label itemNameText;
 
@@ -27,6 +32,12 @@ public class RemoveItemScreenController {
     private UserController userController;
     private DBController dbController;
 
+    /**
+     * Sets the current item and updates the UI with its details.
+     *
+     * @param item the item to be removed
+     * @throws SQLException if a database error occurs
+     */
     public void setItem(Item item) throws SQLException {
         userController = UserController.getInstance();
         dbController = DBController.getInstance();
@@ -44,6 +55,12 @@ public class RemoveItemScreenController {
         }
     }
 
+    /**
+     * Navigates back to the inventory item action screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void goBack(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromInventory.fxml"));
@@ -54,6 +71,12 @@ public class RemoveItemScreenController {
         stage.getScene().setRoot(root);
     }
 
+    /**
+     * Navigates back to the equipped items action screen.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if the FXML file cannot be loaded
+     */
     @FXML
     private void goBackEquip(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("ItemActionScreenFromEquipment.fxml"));
@@ -64,6 +87,13 @@ public class RemoveItemScreenController {
         stage.getScene().setRoot(root);
     }
 
+    /**
+     * Removes the selected item from the character's inventory.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if navigation fails
+     * @throws SQLException if a database error occurs
+     */
     @FXML
     private void removeItem(ActionEvent event) throws IOException, SQLException {
         dbController.deleteItem(userController.getCurrentUser().getCurrentCharacter(), currentItem.getId());
@@ -71,6 +101,13 @@ public class RemoveItemScreenController {
         goBack(event);
     }
 
+    /**
+     * Removes the selected item from the character's equipped items.
+     *
+     * @param event the action event triggered by the user
+     * @throws IOException if navigation fails
+     * @throws SQLException if a database error occurs
+     */
     @FXML
     private void removeItemEquip(ActionEvent event) throws IOException, SQLException {
         ArrayList<Item> equipment = userController.getCurrentUser().getCurrentCharacter().getEquipment().getItems();
