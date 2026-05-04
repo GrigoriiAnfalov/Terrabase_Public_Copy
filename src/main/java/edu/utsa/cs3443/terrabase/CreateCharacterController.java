@@ -102,9 +102,8 @@ public class CreateCharacterController implements Initializable {
         if(!userController.getCurrentUser().getUsername().equals("admin")){
             usernameField.setText(userController.getCurrentUser().getUsername());
             usernameField.setEditable(false);
-            //usernameField.setDisable(true);
+            usernameField.setDisable(true);
         }
-
         difficultyChoice.getItems().addAll("Journey", "Classic", "Expert", "Master");
         difficultyChoice.setValue("Journey");
         //System.out.println(difficultyChoice.getSelectionModel().getSelectedIndex());
