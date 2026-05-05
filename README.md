@@ -17,6 +17,9 @@ the way one can store, transfer, and view character save files between devices.
 ## Instructions for Running App
 - JavaFX 25 and 26 are known to work.
 - SQLite driver needs to be added to the project libraries. In IntelliJ, it is Cog in top right corner > Project Structure(Ctrl+Alt+Shift+S) > Libraries > + (New Project Library) > add the file located at "Path_To_Project"/Terrabase/database/sqlite-jdbc-3.53.0.0.jar
+- Since all of the data is stored in an .sqlite file, at startup, the app will print existing users and their passwords to console, which was done for both testing and as QOL.
+- There is an admin user (username: admin, password: admin), which can see the characters for all users, as well as manage them.
+- All other users can only manage characters that belong to them.
 
 ## Issues
 - Some of the item icons are missing, due to them being a gif in the game.
