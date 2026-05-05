@@ -15,12 +15,17 @@ the way one can store, transfer, and view character save files between devices.
 - Mahasvin Puli
 
 ## Instructions for Running App
-- JavaFX 25 and 26 are known to work.
-- SQLite driver needs to be added to the project libraries. In IntelliJ, it is Cog in top right corner > Project Structure(Ctrl+Alt+Shift+S) > Libraries > + (New Project Library) > add the file located at "Path_To_Project"/Terrabase/database/sqlite-jdbc-3.53.0.0.jar
+- [JavaFX 25 and 26](https://gluonhq.com/products/javafx/) are known to work.
+- JavaFX setup for IntelliJ:
+- Run menu > Edit Configurations > + in the top left > Application > Name it > Set main class to TerrabaseApplication > Modify Options > Add VM Options > Set VM options to "--module-path /path/to/javafx-sdk/lib --add-modules javafx.controls,javafx.fxml" (do not include the quotation marks) > Replace /path/to/javafx-sdk/ with the location of your JavaFX SDK
+<br><br>
+- SQLite driver needs to be added to the project libraries:
+- Cog in top right corner > Project Structure (Ctrl+Alt+Shift+S) > Libraries > + (New Project Library) > add the file located at "Path_To_Project"/Terrabase/database/sqlite-jdbc-3.53.0.0.jar
+<br><br>
 - Since all of the data is stored in an .sqlite file, at startup, the app will print existing users and their passwords to console, which was done for both testing and as QOL.
 - There is an admin user (username: admin, password: admin), which can see the characters for all users, as well as manage them.
 - All other users can only manage characters that belong to them.
 
 ## Issues
 - Some of the item icons are missing, due to them being a gif in the game.
-- User is assumed to have put integers in some fields that expect integers, as no input validation has been implemented.
+- It is assumed that the user has entered integers in all fields that require them; no input validation has been implemented.
